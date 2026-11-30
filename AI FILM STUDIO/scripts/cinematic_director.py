@@ -66,7 +66,7 @@ def extract_characters(text):
     return chars
 
 def parse_duration(text):
-    m=re.search(r"(?i)(?:total length|duration|about)\s*(?:(?:is|of|about)\s*)?(\d+(?:\.\d+)?)\s*(seconds?|secs?|s)\b",text)
+    m=re.search(r"(?i)(?:total length|duration|about)\s*:?\s*(?:(?:is|of|about)\s*)?(\d+(?:\.\d+)?)\s*(seconds?|secs?|s)\b",text)
     return float(m.group(1)) if m else None
 
 def parse_aspect(text):
@@ -101,8 +101,14 @@ def build_plan(brief):
     storyboard=[]
     fixed={}
     for sc in scenes:
-        tm=re.search(r"(?i)(?:~|about\s+)(\d+(?:\.\d+)?)\s*s\b",sc["brief"])
-        if tm and re.search(r"(?i)no narration|end card",sc["brief"]): fixed[sc["number"]]=float(tm.group(1))
+        tm=re.search(r"\[(\d{2}):(\d{2})\s*[–-]\s*(\d{2}):(\d{2})\]",sc["brief"])
+        if tm:
+            start_seconds=int(tm.group(1))*60+int(tm.group(2))
+            end_seconds=int(tm.group(3))*60+int(tm.group(4))
+            if end_seconds>start_seconds: fixed[sc["number"]]=float(end_seconds-start_seconds)
+        else:
+            tm=re.search(r"(?i)(?:~|about\s+)(\d+(?:\.\d+)?)\s*s\b",sc["brief"])
+            if tm and re.search(r"(?i)no narration|end card",sc["brief"]): fixed[sc["number"]]=float(tm.group(1))
     remaining=max(0.0,duration-sum(fixed.values()))
     flexible=[sc for sc in scenes if sc["number"] not in fixed]
     weights=[max(1,len(re.findall(r"\b[\w'-]+\b",sc["brief"]))) for sc in flexible]
@@ -135,7 +141,7 @@ def approve(project):
     prompts=[]
     character_block="; ".join(f"{c['name']} [{c['reference_id']}]: {c['visual_identity']}" for c in p.get("characters",[])) or "Use only story-established original characters; keep each design consistent."
     for s in p["storyboard"]:
-        prompts.append({"scene":s["scene"],"prompt":"Create one self-contained animated scene for the original film ‘%s’. Scene action: %s Global style: %s. Character reference identities: %s. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: %s. Motion: %s. Audio cue: %s. Approximate scene duration: %ss. Aspect ratio: %s. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."%(p['title'],s['visual_brief'],p['automatic_style_selection']['style_direction'],character_block,s['camera'],s['motion'],s['audio_cue'],s['time_estimate_seconds'],p['format']['aspect_ratio'])})
+        prompts.append({"scene":s["scene"],"prompt":"Create one self-contained animated scene for the original film ‘%s’. Scene action: %s Global style: %s. Character reference identities: %s. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: %s. Motion: %s. Audio cue: %s. Exact target clip duration: %s seconds; generate exactly one 8-second clip. Aspect ratio: %s. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."%(p['title'],s['visual_brief'],p['automatic_style_selection']['style_direction'],character_block,s['camera'],s['motion'],s['audio_cue'],s['time_estimate_seconds'],p['format']['aspect_ratio'])})
     p["scene_generation_prompts"]=prompts
     f.write_text(json.dumps(p,ensure_ascii=False,indent=2),encoding="utf8")
     (project/"scene_generation_prompts.md").write_text("# Scene generation prompts\n\n"+"\n\n".join(f"## Scene {x['scene']}\n\n{x['prompt']}" for x in prompts)+"\n",encoding="utf8")
