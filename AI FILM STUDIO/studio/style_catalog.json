@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "selection_mode": "automatic",
+  "styles": [
+    {"id":"A1","name":"Classic Explainer","best_for":["education","facts","psychology","science","clear explanations"]},
+    {"id":"A2","name":"Modern Pop","best_for":["technology","AI","future","science communication"]},
+    {"id":"A3","name":"Prehistoric Cartoon","best_for":["prehistoric life","cavemen","dinosaurs","stone age"]},
+    {"id":"A4","name":"Cozy Storytelling","best_for":["family","friendship","relationships","emotional stories"]},
+    {"id":"A5","name":"Historical Cartoon","best_for":["history","period stories","ancient civilizations","historical drama"]},
+    {"id":"A6","name":"Amber Noir","best_for":["mystery","crime","secrets","suspense"]},
+    {"id":"A7","name":"Rubber-Hose Comedy","best_for":["comedy","slapstick","absurd humour"]},
+    {"id":"A8","name":"Hand-Painted Fantasy","best_for":["fantasy","magic","wonder","adventure"]},
+    {"id":"B1","name":"Hand-Drawn Ink","best_for":["sketch","ink illustration","graphic-novel mood"]},
+    {"id":"B2","name":"Retro TV","best_for":["retro broadcast","mid-century nostalgia"]},
+    {"id":"B3","name":"Survival Thriller","best_for":["survival","trapped characters","escape","high-stakes danger"]},
+    {"id":"B4","name":"Character-Led Explainer","best_for":["tutorials","lessons","step-by-step concepts"]},
+    {"id":"B5","name":"Cinematic Painterly","best_for":["epic landscapes","atmospheric drama","painterly visual storytelling"]}
+  ],
+  "guardrails": ["Use original character designs.","Do not imitate protected studios, living artists, or existing franchises.","Character identity and continuity outrank style variation."]
+}

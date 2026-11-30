@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "style": "2d",
+  "target_duration_seconds": 30,
+  "output_profiles": [
+    "youtube"
+  ],
+  "provider_selection": {
+    "mode": "manual",
+    "provider_by_scene": {}
+  },
+  "cost_approval_required": true,
+  "audio": {
+    "sound_effects": false,
+    "music_file": null,
+    "generated_music": false,
+    "music_mood": "warm",
+    "voice_file": null,
+    "voice_start": 0.5,
+    "footstep_surface": "wood"
+  },
+  "subtitles": {
+    "enabled": false,
+    "file": null,
+    "burn_in": false
+  },
+  "language": {
+    "default": "en",
+    "interface": "en",
+    "prompt": "en",
+    "voice": "en-US",
+    "subtitles": "en"
+  },
+  "local_first": {
+    "enabled": true,
+    "prefer_local_tools": true,
+    "allow_external_providers": false,
+    "require_cost_approval": true,
+    "require_user_approval_before_install": true,
+    "require_user_approval_before_external_upload": true
+  },
+  "cinematic_director": {
+    "enabled": true,
+    "mode": "automatic_for_every_video_request",
+    "style_selection": "automatic_across_A_and_B_families",
+    "planning_outputs": [
+      "story_outline",
+      "character_reference_sheets",
+      "audio_plan",
+      "storyboard",
+      "timing_analysis",
+      "scene_generation_prompts"
+    ],
+    "require_plan_approval_before_media_generation": true,
+    "require_separate_paid_cost_approval": true,
+    "require_external_upload_approval": true,
+    "preserve_user_script_word_for_word": true,
+    "preserve_character_continuity": true
+  }
+}

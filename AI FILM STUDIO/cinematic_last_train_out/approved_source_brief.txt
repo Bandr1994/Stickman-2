@@ -1,0 +1,42 @@
+CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT
+
+Duration is 60 seconds
+Aspect Ratio: 16:9
+Frame Rate: 24 FPS
+
+In 1890, a passenger train is preparing to leave a small railway town during a violent storm. Railway worker Arthur discovers a bomb beneath the train with sixty seconds before departure. He must stop the train, save the passengers, and identify the saboteur. The real danger is closer than he thinks.
+
+CHARACTERS
+- ARTHUR — Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.
+- VICTOR — Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.
+- EMILY — Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.
+- THE CONDUCTOR — Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.
+
+STORYBOARD
+1. 00:00-00:03 Wide aerial shot of an 1890 railway station during a violent thunderstorm. A steam train waits at the platform. Lightning illuminates the town.
+2. 00:03-00:05 Close-up of the station clock. The hands approach midnight. The train whistle blows.
+3. 00:05-00:08 Arthur runs beneath the train and checks a mechanical component. He notices a strange metal device attached underneath.
+4. 00:08-00:11 Extreme close-up of a ticking timer. Red warning light reflects in Arthur's eyes.
+5. 00:11-00:15 Arthur looks toward the passenger windows. Emily waves happily at her mother. Arthur realizes the train is full of innocent passengers.
+6. 00:15-00:18 Arthur races toward the conductor and shouts a warning. The conductor looks confused.
+7. 00:18-00:20 Victor watches behind a station pillar. He checks his silver pocket watch and smiles.
+8. 00:20-00:23 Arthur spots Victor and recognizes him as the suspicious passenger from earlier.
+9. 00:23-00:26 Victor runs through the crowded station. Arthur chases him, pushing past luggage carts and passengers.
+10. 00:26-00:29 Dynamic tracking shot as Victor jumps over a moving luggage trolley. Arthur slides beneath it.
+11. 00:29-00:32 Victor climbs onto the moving train. Arthur grabs the handrail just before departure.
+12. 00:32-00:35 Arthur climbs onto the train roof as rain and lightning surround him. The train accelerates into darkness.
+13. 00:35-00:38 Arthur crawls across the roof. Wind nearly throws him off. The camera follows overhead.
+14. 00:38-00:41 Inside the train, Emily notices Victor entering an empty compartment. She sees him drop a small metal key.
+15. 00:41-00:44 Arthur reaches the explosive device. The timer shows ten seconds remaining.
+16. 00:44-00:47 Arthur tries to remove the device but finds two wires and a locked mechanism. His hands shake.
+17. 00:47-00:49 Emily opens the compartment door and finds the silver key. She runs toward Arthur's carriage.
+18. 00:49-00:52 Arthur catches the key through an open window. He unlocks the device as the timer reaches its final second.
+19. 00:52-00:55 The timer stops. Arthur collapses in relief. The train continues through the storm.
+20. 00:55-00:57 Victor stands inside the last carriage. He removes his hat, revealing a second identical silver pocket watch.
+21. 00:57-01:00 Extreme close-up of Victor smiling. He presses a hidden button. A second ticking sound begins beneath the train. Cut to black.
+
+NARRATION
+No narration script has been supplied. Narration is optional and must not be invented without authorization.
+
+AUDIO PLAN
+Use low strings at the opening, percussion during the chase, and a dramatic climax during the countdown. Add heavy rain, thunder, locomotive whistle, wheels, ticking timer, running footsteps, metal impacts, roof wind, and mechanical clicks. End with a sudden suspenseful sting. Keep any approved narration intelligible and separate effects from the music bed.

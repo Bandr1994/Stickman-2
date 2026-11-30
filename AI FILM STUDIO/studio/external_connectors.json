@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "policy": "free_first_manual_handoff_until_official_safe_api_adapter_exists",
+  "security_policy": {
+    "store_passwords": false,
+    "store_browser_cookies": false,
+    "allow_undocumented_browser_automation": false,
+    "require_explicit_approval_per_paid_job": true,
+    "require_cost_estimate_before_submission": true,
+    "require_approval_before_upload": true,
+    "require_approval_before_install": true,
+    "fallback_to_local_when_unavailable": true,
+    "never_assume_free_web_credits_work_with_api": true
+  },
+  "providers": {
+    "google_flow": {
+      "display_name": "Google Flow / Veo",
+      "category": "video",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": false,
+      "free_allowance": "account_region_and_feature_dependent_check_in_official_account",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://labs.google/fx/tools/flow",
+      "notes": "Use the official website manually, export results, then import them. Do not automate private browser sessions or scrape undocumented endpoints."
+    },
+    "dreamina": {
+      "display_name": "Dreamina",
+      "category": "image_video",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": "not_verified_for_this_project",
+      "free_allowance": "account_region_and_campaign_dependent_check_in_official_account",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://dreamina.capcut.com/",
+      "notes": "Manual website workflow only until a documented official API and terms are verified. Daily credits are not guaranteed."
+    },
+    "pixverse": {
+      "display_name": "PixVerse",
+      "category": "video",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": "separate_api_access_must_be_verified",
+      "free_allowance": "account_and_plan_dependent_check_in_official_account",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://pixverse.ai/",
+      "notes": "Website credits must not be assumed usable through API. Manual export/import until an official API adapter is configured."
+    },
+    "vidu": {
+      "display_name": "Vidu",
+      "category": "video",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": "api_access_and_billing_require_verification",
+      "free_allowance": "account_region_and_campaign_dependent_check_in_official_account",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://www.vidu.com/",
+      "notes": "Manual website workflow only until API availability, pricing and terms are verified."
+    },
+    "viggle": {
+      "display_name": "Viggle AI",
+      "category": "character_animation",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": "not_verified_for_this_project",
+      "free_allowance": "account_and_plan_dependent_check_in_official_account",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://viggle.ai/",
+      "notes": "Manual website workflow only. Do not automate login sessions or assume daily quotas."
+    },
+    "adobe_firefly": {
+      "display_name": "Adobe Firefly",
+      "category": "image_video",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": "enterprise_or_developer_access_must_be_verified",
+      "free_allowance": "plan_and_feature_dependent_check_in_adobe_account",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://firefly.adobe.com/",
+      "notes": "Free access and generative-credit limits vary by plan and feature. Manual workflow until an eligible official API is configured."
+    },
+    "hailuo": {
+      "display_name": "Hailuo AI / MiniMax",
+      "category": "video",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": "separate_api_access_and_billing_must_be_verified",
+      "free_allowance": "promotions_and_account_dependent_not_assumed_daily",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://hailuoai.video/",
+      "notes": "Website trial/promotional credits are not assumed to renew daily or work through the API."
+    },
+    "kling_web": {
+      "display_name": "Kling AI Website",
+      "category": "video",
+      "connection_type": "browser_manual_handoff",
+      "status": "not_connected",
+      "official_public_generation_api": false,
+      "free_allowance": "account_campaign_and_region_dependent_check_in_official_account",
+      "automatic_credit_balance_check": false,
+      "official_url": "https://klingai.com/",
+      "notes": "Use website credits manually and import exported media. Website credits are not assumed usable through the API."
+    },
+    "kling_api": {
+      "display_name": "Kling AI API",
+      "category": "video",
+      "connection_type": "official_api_key",
+      "status": "awaiting_user_api_key",
+      "credential_env": "KLING_API_KEY",
+      "api_base_url": "https://api-singapore.klingai.com",
+      "automatic_api_balance_check": false,
+      "free_allowance": "not_assumed_api_billing_is_separate",
+      "notes": "API resource packages and website credits may be separate. Verify current pricing and balance, display estimated cost, and obtain approval before every paid job."
+    }
+  }
+}

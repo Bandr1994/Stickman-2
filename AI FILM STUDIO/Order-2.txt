@@ -1,0 +1,39 @@
+Perform a complete read-only audit of the existing Stickman Video Director project.
+
+NEW PROJECT DIRECTION:
+Transform the application into a complete AI Cinematic Director and Production Preparation Studio for external video generators only.
+
+IMPORTANT RESTRICTIONS:
+
+
+
+	•	Do NOT generate videos inside this application.
+	•	Do NOT execute video-generation APIs.
+	•	Do NOT delete existing functionality during this audit.
+	•	Do NOT modify, move, or overwrite any files.
+	•	Preserve the existing AI Cinematic Director and all useful previous work.
+
+AUDIT TASKS:
+
+	1.	Identify the current application architecture and technologies.
+	2.	Inspect all existing modules, engines, workflows and configuration files.
+	3.	Identify existing cinematic director capabilities.
+	4.	Identify video-generation integrations and dependencies.
+	5.	Identify existing storyboard, character, narration, audio, subtitle and prompt systems.
+	6.	Identify incomplete features, duplicate modules and errors.
+	7.	Determine which components should be retained, modified, disabled or removed in the new architecture.
+	8.	Check existing tests and report their status.
+
+DELIVERABLE:
+Produce a detailed implementation report with:
+
+	•	Current architecture.
+	•	Existing working features.
+	•	Missing features.
+	•	Components to preserve.
+	•	Components to remove or disable.
+	•	Proposed target architecture.
+	•	Phased migration plan.
+	•	Risks and compatibility issues.
+
+READ-ONLY MODE: Do not make any changes. Wait for my approval before implementation.
