@@ -1,0 +1,44 @@
+PROJECT: THE LAST TRAIN OUT
+PRODUCTION MODE: AI CINEMATIC DIRECTOR — PRE-PRODUCTION ONLY
+TARGET GENERATOR: Google Flow — Veo 3.1 Lite
+CLIP LIMIT: Exactly 8 seconds per generated clip
+TOTAL STRUCTURE: 7 clips × 8 seconds = 56 seconds
+ASPECT RATIO: 16:9
+GENRE: Historical action, thriller, emotional drama
+SETTING: A small railway town in 1890, at night, during a violent storm
+VISUAL STYLE: Automatically select the most suitable cinematic style; maintain one coherent visual identity across all seven clips.
+LANGUAGE: English
+NARRATION: Deep, restrained male English voice-over. Prepare narration separately; do not generate or attach audio automatically.
+EDITING: Tense cinematic pacing, clear visual transitions, escalating urgency.
+
+STORY:
+In 1890, a railway worker named Elias discovers that the last train leaving his isolated town is the only chance for a group of stranded families to escape before armed men arrive. He must get the train moving despite a damaged signal and a station nearly swallowed by the storm.
+
+MAIN CHARACTERS:
+1. Elias — railway worker, early 30s, lean build, weathered face, dark railway coat, waistcoat, worn cap. Brave but visibly exhausted. Keep his face, clothing and proportions consistent in every appearance.
+2. The Conductor — man in his late 50s, grey moustache, navy railway uniform and brass buttons. Calm, practical and protective. Keep his appearance consistent.
+
+CONTINUITY RULES:
+Keep the same 1890 locomotive design, station architecture, weather, night lighting, character faces, costumes and key props across all clips. No modern objects, signs, clothing, vehicles or technology. Each clip must be independently understandable as an 8-second generation while matching the preceding and following clips.
+
+DIRECTOR TASK:
+Create a complete pre-production package only:
+- A concise dramatic story outline and character reference descriptions.
+- A seven-shot storyboard with each shot timed to exactly 8 seconds.
+- For every clip, provide a separate Google Flow / Veo 3.1 Lite prompt designed to produce one coherent 8-second clip.
+- Specify framing, camera movement, subject action, environment, lighting, mood and continuity anchors in every clip prompt.
+- Keep action simple enough to complete naturally within 8 seconds.
+- Provide a separate voice-over and sound-design plan, but do not create audio files or add subtitles unless explicitly requested.
+- Include suggested transitions and an assembly order for external editing.
+
+SEVEN-CLIP STORY BEATS:
+CLIP 1 (00:00–00:08) — ESTABLISHING HOOK: A storm lashes the isolated 1890 railway station. The last steam train waits under flickering lamps. A distant group of families hurries toward the platform.
+CLIP 2 (00:08–00:16) — THE THREAT: Elias spots armed riders approaching through the rain beyond the station. He turns sharply toward the stalled locomotive.
+CLIP 3 (00:16–00:24) — THE PROBLEM: Inside the signal cabin, Elias discovers the departure signal is damaged. He struggles to operate the mechanism as lightning illuminates the room.
+CLIP 4 (00:24–00:32) — THE DECISION: The Conductor tells Elias the train cannot wait. Elias makes a determined choice and runs toward the locomotive controls.
+CLIP 5 (00:32–00:40) — THE CLIMAX BEGINS: Elias works the controls while steam surges around him. The locomotive shudders, then its wheels begin to turn.
+CLIP 6 (00:40–00:48) — THE ESCAPE: The train pulls away from the platform. Families reach the carriages as the Conductor helps them aboard; the approaching riders remain behind in the storm.
+CLIP 7 (00:48–00:56) — EMOTIONAL ENDING: The train disappears into the darkness. Elias watches from the rear platform as the first pale dawn breaks through the storm clouds. Hold on his exhausted, relieved expression.
+
+IMPORTANT OUTPUT RULES:
+Do not generate video, render MP4, run an internal editing pipeline, or call any external service. Do not spend credits. Do not upload story data anywhere. Produce only the written director's plan and external-generator-ready prompts for review.
