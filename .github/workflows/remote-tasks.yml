@@ -1,6 +1,4 @@
-
 name: Stickman Remote Tasks
-
 on:
   workflow_dispatch:
     inputs:
@@ -8,60 +6,49 @@ on:
         description: "Choose a task"
         required: true
         type: choice
-        options:
-          - inspect
-          - node_tests
-          - python_compile
-          - full_audit
-          - render_video
+        options: [inspect, node_tests, python_compile, full_audit, render_video]
 permissions:
   contents: read
-
 jobs:
   run-task:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Prepare reports
         run: mkdir -p reports
-
       - name: Inspect project
         if: inputs.task == 'inspect' || inputs.task == 'full_audit'
         run: |
-          (
+          set +e
+          {
             echo "Stickman-2 Project Inspection"
             echo "Branch: $GITHUB_REF_NAME"
             echo "Commit: $GITHUB_SHA"
-            echo ""
-            echo "Project files:"
             ls -la
-            echo ""
-            echo "Tracked project configuration:"
             git ls-files | grep -E '(^|/)(package.json|package-lock.json|requirements.txt|pyproject.toml)$' || true
-            echo ""
-            echo "Git status:"
             git status --short
-          ) > reports/inspect.log 2>&1
+          } > reports/inspect.log 2>&1
           echo $? > reports/inspect.status
-
       - name: Run MCP Bridge tests
         if: inputs.task == 'node_tests' || inputs.task == 'full_audit'
         run: |
+          set +e
           if [ ! -f mcp-bridge/package.json ]; then
             echo "Missing mcp-bridge/package.json" > reports/node-tests.log
-            echo 1 > reports/node-tests.status
+            status=1
           else
             (cd mcp-bridge && npm ci && npm test) > reports/node-tests.log 2>&1
-            echo $? > reports/node-tests.status
+            status=$?
           fi
-
+          echo "$status" > reports/node-tests.status
+          exit 0
       - name: Python compile check
         if: inputs.task == 'python_compile' || inputs.task == 'full_audit'
         run: |
+          set +e
+          : > reports/python.log
           files="$(git ls-files '*.py')"
           if [ -z "$files" ]; then
             echo "No tracked Python files found." > reports/python.log
@@ -70,105 +57,63 @@ jobs:
             while IFS= read -r file; do
               python -m py_compile "$file" >> reports/python.log 2>&1 || echo "FAILED: $file" >> reports/python.log
             done <<< "$files"
-            if grep -q "FAILED:" reports/python.log; then
-              echo 1 > reports/python.status
-            else
-              echo 0 > reports/python.status
-            fi
+            if grep -q "FAILED:" reports/python.log; then echo 1 > reports/python.status; else echo 0 > reports/python.status; fi
           fi
-
-      - name: Generate diagnostic report
-        if: always()
-        run: |
       - name: Render test video
         if: inputs.task == 'render_video'
         run: |
           set +e
           cd "AI FILM STUDIO"
           : > ../reports/video-render.log
-
           python -m pip install --upgrade pip >> ../reports/video-render.log 2>&1
           status=$?
-
-          if [ "$status" -eq 0 ]; then
-            python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1
-            status=$?
-          fi
-
-          if [ "$status" -eq 0 ]; then
-            python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1
-            status=$?
-          fi
-
-          if [ "$status" -eq 0 ]; then
-            python scripts/build.py cinematic_last_train_out/film --out cinematic_last_train_out/film/master.mp4 >> ../reports/video-render.log 2>&1
-            status=$?
-          fi
-
-          if [ "$status" -eq 0 ]; then
-            python scripts/export.py cinematic_last_train_out/film/master.mp4 --profile shorts --out exports/stickman-test-shorts.mp4 >> ../reports/video-render.log 2>&1
-            status=$?
-          fi
-
+          if [ "$status" -eq 0 ]; then python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1; status=$?; fi
+          if [ "$status" -eq 0 ]; then python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1; status=$?; fi
+          if [ "$status" -eq 0 ]; then python scripts/build.py cinematic_last_train_out/film --out cinematic_last_train_out/film/master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
+          if [ "$status" -eq 0 ]; then python scripts/export.py cinematic_last_train_out/film/master.mp4 --profile shorts --out exports/stickman-test-shorts.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
           cd ..
           echo "$status" > reports/video-render.status
-
+          exit 0
+      - name: Generate diagnostic report
+        if: always()
+        run: |
           {
             echo "# Stickman-2 Diagnostic Report"
-            echo ""
             echo "- Branch: $GITHUB_REF_NAME"
             echo "- Commit: $GITHUB_SHA"
             echo "- Selected task: ${{ inputs.task }}"
             echo "- Date: $(date -u)"
-            echo ""
-            echo "## Results"
             for check in inspect node-tests python video-render; do
               if [ -f "reports/$check.status" ]; then
                 code=$(cat "reports/$check.status")
-                if [ "$code" = "0" ]; then
-                  echo "- $check: PASS"
-                else
-                  echo "- $check: FAIL (exit code $code)"
-                fi
+                if [ "$code" = "0" ]; then echo "- $check: PASS"; else echo "- $check: FAIL (exit code $code)"; fi
               fi
             done
-            echo ""
-            echo "## Detailed logs"
             for file in reports/*.log; do
               [ -f "$file" ] || continue
-              echo ""
               echo "### $(basename "$file")"
-              echo '```text'
               cat "$file"
-              echo '```'
             done
-            echo ""
-            echo "## Coverage limitations"
-            echo "These checks cover repository inspection, MCP Bridge tests, and Python syntax only."
-            echo "They do not certify animation quality, rendering, audio synchronization, or complete studio functionality."
+            echo "A successful render does not by itself certify visual quality or audio synchronization."
           } > reports/report.md
-
           cat reports/report.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload diagnostic report
+      - name: Upload diagnostic report and video
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stickman-diagnostic-report
-          path: reports/
+          name: stickman-test-output
+          path: |
+            reports/
             AI FILM STUDIO/exports/stickman-test-shorts.mp4
             AI FILM STUDIO/cinematic_last_train_out/film/contact_sheet.jpg
           if-no-files-found: warn
           retention-days: 14
-
       - name: Set final result
         if: always()
         run: |
           failed=0
           for file in reports/*.status; do
             [ -f "$file" ] || continue
-            if [ "$(cat "$file")" != "0" ]; then
-              failed=1
-            fi
+            if [ "$(cat "$file")" != "0" ]; then failed=1; fi
           done
           exit "$failed"
