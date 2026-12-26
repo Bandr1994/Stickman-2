@@ -1,0 +1,57 @@
+
+name: Stickman Remote Tasks
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Choose a task"
+        required: true
+        type: choice
+        options:
+          - inspect
+          - node_tests
+          - python_compile
+
+permissions:
+  contents: read
+
+jobs:
+  run-task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect project
+        if: inputs.task == 'inspect'
+        run: |
+          echo "Stickman-2 Remote Inspection"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          ls -la
+          git status --short
+          find . -maxdepth 3 \
+            \( -name package.json -o -name requirements.txt -o -name pyproject.toml \) \
+            -not -path './.git/*' -print
+
+      - name: Run MCP Bridge tests
+        if: inputs.task == 'node_tests'
+        run: |
+          cd mcp-bridge
+          npm ci
+          npm test
+
+      - name: Python compile check
+        if: inputs.task == 'python_compile'
+        run: |
+          files="$(git ls-files '*.py')"
+          if [ -z "$files" ]; then
+            echo "No tracked Python files."
+            exit 0
+          fi
+          while IFS= read -r file; do
+            python -m py_compile "$file"
+          done <<< "$files"
