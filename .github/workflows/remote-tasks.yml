@@ -12,6 +12,7 @@ on:
           - inspect
           - node_tests
           - python_compile
+          - full_audit
 
 permissions:
   contents: read
@@ -19,39 +20,120 @@ permissions:
 jobs:
   run-task:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare reports
+        run: mkdir -p reports
+
       - name: Inspect project
-        if: inputs.task == 'inspect'
+        if: inputs.task == 'inspect' || inputs.task == 'full_audit'
         run: |
-          echo "Stickman-2 Remote Inspection"
-          echo "Branch: $GITHUB_REF_NAME"
-          echo "Commit: $GITHUB_SHA"
-          ls -la
-          git status --short
-          find . -maxdepth 3 \
-            \( -name package.json -o -name requirements.txt -o -name pyproject.toml \) \
-            -not -path './.git/*' -print
+          (
+            echo "Stickman-2 Project Inspection"
+            echo "Branch: $GITHUB_REF_NAME"
+            echo "Commit: $GITHUB_SHA"
+            echo ""
+            echo "Project files:"
+            ls -la
+            echo ""
+            echo "Tracked project configuration:"
+            git ls-files | grep -E '(^|/)(package.json|package-lock.json|requirements.txt|pyproject.toml)$' || true
+            echo ""
+            echo "Git status:"
+            git status --short
+          ) > reports/inspect.log 2>&1
+          echo $? > reports/inspect.status
 
       - name: Run MCP Bridge tests
-        if: inputs.task == 'node_tests'
+        if: inputs.task == 'node_tests' || inputs.task == 'full_audit'
         run: |
-          cd mcp-bridge
-          npm ci
-          npm test
+          if [ ! -f mcp-bridge/package.json ]; then
+            echo "Missing mcp-bridge/package.json" > reports/node-tests.log
+            echo 1 > reports/node-tests.status
+          else
+            (cd mcp-bridge && npm ci && npm test) > reports/node-tests.log 2>&1
+            echo $? > reports/node-tests.status
+          fi
 
       - name: Python compile check
-        if: inputs.task == 'python_compile'
+        if: inputs.task == 'python_compile' || inputs.task == 'full_audit'
         run: |
           files="$(git ls-files '*.py')"
           if [ -z "$files" ]; then
-            echo "No tracked Python files."
-            exit 0
+            echo "No tracked Python files found." > reports/python.log
+            echo 0 > reports/python.status
+          else
+            while IFS= read -r file; do
+              python -m py_compile "$file" >> reports/python.log 2>&1 || echo "FAILED: $file" >> reports/python.log
+            done <<< "$files"
+            if grep -q "FAILED:" reports/python.log; then
+              echo 1 > reports/python.status
+            else
+              echo 0 > reports/python.status
+            fi
           fi
-          while IFS= read -r file; do
-            python -m py_compile "$file"
-          done <<< "$files"
+
+      - name: Generate diagnostic report
+        if: always()
+        run: |
+          {
+            echo "# Stickman-2 Diagnostic Report"
+            echo ""
+            echo "- Branch: $GITHUB_REF_NAME"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Selected task: ${{ inputs.task }}"
+            echo "- Date: $(date -u)"
+            echo ""
+            echo "## Results"
+            for check in inspect node-tests python; do
+              if [ -f "reports/$check.status" ]; then
+                code=$(cat "reports/$check.status")
+                if [ "$code" = "0" ]; then
+                  echo "- $check: PASS"
+                else
+                  echo "- $check: FAIL (exit code $code)"
+                fi
+              fi
+            done
+            echo ""
+            echo "## Detailed logs"
+            for file in reports/*.log; do
+              [ -f "$file" ] || continue
+              echo ""
+              echo "### $(basename "$file")"
+              echo '```text'
+              cat "$file"
+              echo '```'
+            done
+            echo ""
+            echo "## Coverage limitations"
+            echo "These checks cover repository inspection, MCP Bridge tests, and Python syntax only."
+            echo "They do not certify animation quality, rendering, audio synchronization, or complete studio functionality."
+          } > reports/report.md
+
+          cat reports/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-diagnostic-report
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Set final result
+        if: always()
+        run: |
+          failed=0
+          for file in reports/*.status; do
+            [ -f "$file" ] || continue
+            if [ "$(cat "$file")" != "0" ]; then
+              failed=1
+            fi
+          done
+          exit "$failed"
