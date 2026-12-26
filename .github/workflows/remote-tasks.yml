@@ -69,7 +69,7 @@ jobs:
           status=$?
           if [ "$status" -eq 0 ]; then python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1; status=$?; fi
           if [ "$status" -eq 0 ]; then python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ "$status" -eq 0 ]; then python scripts/build.py cinematic_last_train_out/film --out cinematic_last_train_out/film/master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
+          if [ "$status" -eq 0 ]; then python scripts/build.py cinematic_last_train_out/film --out master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
           if [ "$status" -eq 0 ]; then python scripts/export.py cinematic_last_train_out/film/master.mp4 --profile shorts --out exports/stickman-test-shorts.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
           cd ..
           echo "$status" > reports/video-render.status
