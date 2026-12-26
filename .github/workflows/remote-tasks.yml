@@ -13,7 +13,7 @@ on:
           - node_tests
           - python_compile
           - full_audit
-
+          - render_video
 permissions:
   contents: read
 
