@@ -83,10 +83,9 @@ def build_plan(brief):
         if not lines and brief.strip():
             lines=[brief.strip()]
         scenes=[{"number":i+1,"brief":f"Visualize this story beat faithfully: {line}"} for i,line in enumerate(lines[:12])]
-    duration=parse_duration(brief)
-    if not duration:
-        words=len(re.findall(r"\b[\w'-]+\b",narration or brief))
-        duration=max(15, round(words/2.35+len(scenes)*0.7))
+    # User-approved project default: every new video is exactly 10 seconds.
+    # Do not infer a longer runtime from source text; extend only after user review and approval.
+    duration=10.0
     aspect=parse_aspect(brief)
     no_narration=[s["number"] for s in scenes if re.search(r"(?i)no narration|silent|end card",s["brief"])]
     mood="tense and dramatic" if re.search(r"(?i)thriller|tense|dark|mystery|fight|danger|suspense",brief) else "matched to the story's emotional arc"
