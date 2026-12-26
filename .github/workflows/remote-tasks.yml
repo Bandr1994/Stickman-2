@@ -80,6 +80,39 @@ jobs:
       - name: Generate diagnostic report
         if: always()
         run: |
+      - name: Render test video
+        if: inputs.task == 'render_video'
+        run: |
+          set +e
+          cd "AI FILM STUDIO"
+          : > ../reports/video-render.log
+
+          python -m pip install --upgrade pip >> ../reports/video-render.log 2>&1
+          status=$?
+
+          if [ "$status" -eq 0 ]; then
+            python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1
+            status=$?
+          fi
+
+          if [ "$status" -eq 0 ]; then
+            python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1
+            status=$?
+          fi
+
+          if [ "$status" -eq 0 ]; then
+            python scripts/build.py cinematic_last_train_out/film --out cinematic_last_train_out/film/master.mp4 >> ../reports/video-render.log 2>&1
+            status=$?
+          fi
+
+          if [ "$status" -eq 0 ]; then
+            python scripts/export.py cinematic_last_train_out/film/master.mp4 --profile shorts --out exports/stickman-test-shorts.mp4 >> ../reports/video-render.log 2>&1
+            status=$?
+          fi
+
+          cd ..
+          echo "$status" > reports/video-render.status
+
           {
             echo "# Stickman-2 Diagnostic Report"
             echo ""
@@ -89,7 +122,7 @@ jobs:
             echo "- Date: $(date -u)"
             echo ""
             echo "## Results"
-            for check in inspect node-tests python; do
+            for check in inspect node-tests python video-render; do
               if [ -f "reports/$check.status" ]; then
                 code=$(cat "reports/$check.status")
                 if [ "$code" = "0" ]; then
@@ -123,6 +156,8 @@ jobs:
         with:
           name: stickman-diagnostic-report
           path: reports/
+            AI FILM STUDIO/exports/stickman-test-shorts.mp4
+            AI FILM STUDIO/cinematic_last_train_out/film/contact_sheet.jpg
           if-no-files-found: warn
           retention-days: 14
 
