@@ -101,17 +101,21 @@ def main():
         output = probe.stdout or ""
         summary_start = output.rfind("Summary:")
         summary = output[summary_start:] if summary_start >= 0 else output
-        peaks = re.findall(
-            r"(?im)^\\s*(?:Peak|TPK)\\s*:\\s*(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))\\s*(?:dBFS|dBTP)?\\b",
-            summary
-        )
+        peak_lines = re.findall(r"(?im)^\s*(?:Peak|TPK)\s*:\s*([^\r\n]+)", summary)
+        # TPK may report one value per channel; the highest (least negative)
+        # channel value is the measured true peak.
+        peaks = [
+            float(value)
+            for line in peak_lines
+            for value in re.findall(r"-?(?:\d+(?:\.\d*)?|\.\d+)", line)
+        ]
         if not peaks:
-            tail = "\\n".join(output.splitlines()[-30:])
+            tail = "\n".join(output.splitlines()[-30:])
             raise RuntimeError(
                 "Could not parse ebur128 True Peak from encoded MP4. "
-                "Last FFmpeg output lines:\\n" + (tail or "<no output>")
+                "Last FFmpeg output lines:\n" + (tail or "<no output>")
             )
-        measured_peak = float(peaks[-1])
+        measured_peak = max(peaks)
         print(f"AAC true-peak pass {attempt + 1}: {measured_peak:.2f} dBTP (limiter {limit:.4f})")
         if measured_peak <= -1.0:
             os.replace(candidate, folder / o.out)
