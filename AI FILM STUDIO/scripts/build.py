@@ -92,12 +92,25 @@ def main():
         ], cwd=folder, check=True)
         probe = subprocess.run(
             [f, "-hide_banner", "-i", str(candidate), "-af", "ebur128=peak=true", "-f", "null", "-"],
-            cwd=folder, capture_output=True, text=True, check=True
+            cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, check=True
         )
-        summary = probe.stderr[probe.stderr.rfind("Summary:"):]
-        peaks = re.findall(r"Peak:\\s+(-?[\\d.]+)", summary)
+        # FFmpeg ebur128 builds may label the true-peak value as either
+        # "Peak:" (under the "True peak:" summary heading) or "TPK:".
+        # Read the merged stream because FFmpeg diagnostics normally use stderr.
+        output = probe.stdout or ""
+        summary_start = output.rfind("Summary:")
+        summary = output[summary_start:] if summary_start >= 0 else output
+        peaks = re.findall(
+            r"(?im)^\\s*(?:Peak|TPK)\\s*:\\s*(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))\\s*(?:dBFS|dBTP)?\\b",
+            summary
+        )
         if not peaks:
-            raise RuntimeError("Could not parse ebur128 True Peak from encoded MP4")
+            tail = "\\n".join(output.splitlines()[-30:])
+            raise RuntimeError(
+                "Could not parse ebur128 True Peak from encoded MP4. "
+                "Last FFmpeg output lines:\\n" + (tail or "<no output>")
+            )
         measured_peak = float(peaks[-1])
         print(f"AAC true-peak pass {attempt + 1}: {measured_peak:.2f} dBTP (limiter {limit:.4f})")
         if measured_peak <= -1.0:
