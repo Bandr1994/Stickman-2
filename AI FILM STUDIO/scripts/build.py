@@ -10,16 +10,19 @@ from common import FRAME_JS, browser_args, ffmpeg, is_3d, page_url
 SCRIPTS = Path(__file__).resolve().parent
 
 
-def style_page_url(folder, style_id):
-    return page_url(folder) + "?style=" + quote(style_id, safe="")
+def style_page_url(folder, style_id, duration=None):
+    url = page_url(folder) + "?style=" + quote(style_id, safe="")
+    if duration is not None:
+        url += "&duration=" + quote(str(duration), safe="")
+    return url
 
 
-def info(folder, style_id):
+def info(folder, style_id, duration=None):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(args=browser_args(is_3d(folder))); g = b.new_page()
         errs = []; g.on("pageerror", lambda e: errs.append(str(e)))
-        g.goto(style_page_url(folder, style_id))
+        g.goto(style_page_url(folder, style_id, duration))
         try:
             g.wait_for_function("window.READY", timeout=120000)
         except Exception:
@@ -34,7 +37,7 @@ def worker(a):
     os.chdir(folder)
     with sync_playwright() as p:
         b = p.chromium.launch(args=browser_args(is_3d("."))); g = b.new_page(viewport={"width": 1920, "height": 1080})
-        g.goto(style_page_url(".", style_id)); g.wait_for_function("window.READY", timeout=120000)
+        g.goto(style_page_url(".", style_id, duration)); g.wait_for_function("window.READY", timeout=120000)
         for sh in shots:
             t_ = Path(tmp) / f"tmp_{sh:03d}.mp4"
             ff = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-g", "30", str(t_)], stdin=subprocess.PIPE)
@@ -51,14 +54,18 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("folder"); a.add_argument("--out", default="film.mp4"); a.add_argument("--shots", nargs="*", type=int)
     a.add_argument("--audio-only", action="store_true"); a.add_argument("--jobs", type=int, default=0); a.add_argument("--crf", type=int, default=25)
     a.add_argument("--style", default=None, help="registered visual style id (overrides STYLE_ID)")
-    o = a.parse_args(); style_id = o.style or os.environ.get("STYLE_ID") or "cinematic_historical_stickman"
+    a.add_argument("--duration", type=float, default=None, help="temporary render duration in seconds; omitted keeps the authored duration")
+    o = a.parse_args()
+    if o.duration is not None and o.duration <= 0:
+        a.error("--duration must be greater than zero")
+    style_id = o.style or os.environ.get("STYLE_ID") or "cinematic_historical_stickman"
     print("RESOLVED_STYLE_ID", style_id, flush=True)
     folder = Path(o.folder).resolve(); parts = folder / "shots"; parts.mkdir(exist_ok=True)
     if not (folder / "index.html").is_file():
         a.error(f"film folder is missing index.html: {folder}")
     if not (folder / "audio_mix.py").is_file():
         a.error(f"film folder is missing audio_mix.py: {folder}")
-    d = info(folder, style_id); json.dump(d, open(folder / "film.json", "w")); cuts = d["cuts"]; n = len(cuts) - 1
+    d = info(folder, style_id, o.duration); json.dump(d, open(folder / "film.json", "w")); cuts = d["cuts"]; n = len(cuts) - 1
     env = dict(os.environ, STICKMAN_SCRIPTS=str(SCRIPTS), STICKMAN_ROOT=str(SCRIPTS.parent))
     subprocess.run([sys.executable, "audio_mix.py"], cwd=folder, env=env, check=True)
     if not o.audio_only:

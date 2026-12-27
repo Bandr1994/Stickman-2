@@ -58,11 +58,14 @@ def main():
               defaultId: StickmanStyleRegistry.defaultStyleId,
               resolvedId: StickmanStyleRegistry.resolve().id,
               filmId: FILM.styleId,
+              duration: FILM.dur,
+              cuts: FILM.cuts,
               styles: StickmanStyleRegistry.list().map(item => item.id).sort()
             })""")
             assert default_result["defaultId"] == registry_default.group(1), default_result
             assert default_result["resolvedId"] == default_result["defaultId"], default_result
             assert default_result["filmId"] == default_result["defaultId"], default_result
+            assert default_result["duration"] == 10, default_result
             assert set(default_result["styles"]) == EXPECTED, default_result
             default_page.close()
 
@@ -87,6 +90,9 @@ def main():
                   const rngValues = [firstRandom, random(), random()];
                   return {
                     filmId: FILM.styleId,
+                    duration: FILM.dur,
+                    cuts: FILM.cuts,
+                    visualStyle: FILM.visualStyle,
                     resolvedId: resolved.id,
                     listed,
                     appearanceId: appearance._styleId,
@@ -97,6 +103,10 @@ def main():
                   };
                 }""")
                 assert result["filmId"] == style_id, result
+                assert result["duration"] == 5, result
+                assert result["cuts"][-1] == 150, result
+                if style_id in {"educational_explainer", "ancient_civilization", "technical_discovery", "scientific_documentary"}:
+                    assert result["visualStyle"] == style_id, result
                 assert result["resolvedId"] == style_id, result
                 assert set(result["listed"]) == EXPECTED, result
                 assert result["appearanceId"] == style_id, result

@@ -50,7 +50,7 @@ jobs:
         if: inputs.task == 'render_video' || github.event_name == 'pull_request' || github.event_name == 'push'
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg zip
           ffmpeg -version
           ffprobe -version
       - name: Inspect project

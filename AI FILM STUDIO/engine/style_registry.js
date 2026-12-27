@@ -56,7 +56,7 @@
       }
     },
     educational_explainer: {
-      id: 'educational_explainer', name: 'Educational Explainer', characterPresetId: 'cinematic_story',
+      id: 'educational_explainer', name: 'Educational Explainer', characterPresetId: 'whiteboard_explainer',
       visualProfileId: 'educational_explainer',
       lightingDefaults: { warmth:0.08, haze:0, dust:0, ambient:0.08, tint:'238,245,255', glow:'255,255,255' },
       appearance: {
@@ -67,7 +67,7 @@
       rendering: { silhouette:'clean-explainer-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'educational-icons', lighting:'even-clear' }
     },
     ancient_civilization: {
-      id: 'ancient_civilization', name: 'Ancient Civilization', characterPresetId: 'cinematic_story',
+      id: 'ancient_civilization', name: 'Ancient Civilization', characterPresetId: 'primitive_history',
       visualProfileId: 'ancient_civilization',
       lightingDefaults: { warmth:0.82, haze:0.09, dust:0.5, ambient:0.2, tint:'255,188,122', glow:'255,157,79' },
       appearance: {
@@ -78,7 +78,7 @@
       rendering: { silhouette:'historical-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'ancient-tools-and-artifacts', lighting:'sunlight-and-torchlight' }
     },
     technical_discovery: {
-      id: 'technical_discovery', name: 'Technical Discovery', characterPresetId: 'cinematic_story',
+      id: 'technical_discovery', name: 'Technical Discovery', characterPresetId: 'whiteboard_explainer',
       visualProfileId: 'technical_discovery',
       lightingDefaults: { warmth:0.18, haze:0.025, dust:0.06, ambient:0.12, tint:'210,231,245', glow:'255,190,115' },
       appearance: {
