@@ -65,3 +65,30 @@ function blendPose(a,b,amount){
  if(u>=1)Object.assign(out,b);
  return out;
 }
+
+// ----- facial acting: reusable expression presets and speech-mouth animation -----
+const FACE_PRESETS={
+ neutral:{brow:0,sad:0,mouth:0,open:0,wide:0},
+ happy:{brow:.18,sad:.45,mouth:.8,open:0,wide:.15},
+ sad:{brow:.25,sad:.9,mouth:-.65,open:0,wide:0},
+ angry:{brow:-.75,sad:-.8,mouth:-.25,open:0,wide:0},
+ surprised:{brow:.85,sad:0,mouth:0,open:.9,wide:.8},
+ worried:{brow:.55,sad:.65,mouth:-.35,open:.08,wide:.18},
+ smirk:{brow:.12,sad:-.25,mouth:.72,open:0,wide:0},
+ tired:{brow:-.1,sad:.25,mouth:-.12,open:0,wide:-.25}
+};
+function applyExpression(p,name,amount=1){
+ const target=FACE_PRESETS[name]||FACE_PRESETS.neutral,u=clamp(amount);
+ for(const key of ['brow','sad','mouth','open','wide'])p[key]=lerp(Number(p[key]||0),target[key],u);
+ return p;
+}
+// Procedural mouth movement for a speaking interval. This is a timing aid, not phoneme-accurate lip sync.
+function speechMouth(p,t,start,end,intensity=.75,rate=4.8){
+ const active=clamp((t-start)/.08)*clamp((end-t)/.1);
+ if(active<=0)return p;
+ const pulse=Math.abs(Math.sin((t-start)*rate*2*Math.PI));
+ const syllable=.35+.65*pulse;
+ p.open=Math.max(Number(p.open||0),active*intensity*syllable);
+ p.mouthW=Math.max(Number(p.mouthW||26),26+active*8*syllable);
+ return p;
+}
