@@ -69,7 +69,7 @@ function shovel(x,t){
 }
 FILM={
  dur:10,
- topic:'كيف بدأ الإنسان حفر الآبار؟',
+ topic:'How Did Humans Dig the First Wells?',
  title:'The First Well',
  visualStyle:'technical_discovery',
  cuts:[0,75,204,300],
@@ -105,11 +105,11 @@ FILM={
   fg.fillStyle='#6D4933';for(let i=0;i<7;i++){const px=650+i*92;fg.beginPath();fg.ellipse(px,1015-(i%3)*8,42,18,0,0,Math.PI*2);fg.fill()}
   comp([['doc_bg',0],['well_dust',0],['builder',0],['doc_fg',0]]);
   // restrained documentary title, kept inside the center-safe portrait crop
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.textAlign='center';ctx.direction='rtl';
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.textAlign='center';ctx.direction='ltr';
   ctx.shadowColor='rgba(0,0,0,.65)';ctx.shadowBlur=12;ctx.fillStyle='#FFF0D5';ctx.font='bold 38px sans-serif';
-  if(t<2.5)ctx.fillText('كيف بدأ الإنسان حفر الآبار؟',960,160);
-  else if(t<7)ctx.fillText('الحفر… طبقة بعد طبقة',960,160);
-  else ctx.fillText('حتى ظهرت المياه',960,160);
+  if(t<2.5)ctx.fillText('HOW HUMANS BUILT THE FIRST WELLS',960,160);
+  else if(t<7)ctx.fillText('DIGGING THROUGH THE EARTH',960,160);
+  else ctx.fillText('UNTIL THEY FOUND WATER',960,160);
   ctx.restore();
  },
  plants(){return {}}
