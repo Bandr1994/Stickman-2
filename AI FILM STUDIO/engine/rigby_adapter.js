@@ -42,7 +42,7 @@
    for(let i=0;i<triangles.length;i+=3){
     const ids=[triangles[i],triangles[i+1],triangles[i+2]];
     const p=[],u=[];
-    for(const id of ids){p.push(positions[id*2],-positions[id*2+1]);u.push(uvs[id*2],uvs[id*2+1]);}
+    for(const id of ids){p.push(positions[id*2],positions[id*2+1]);u.push(uvs[id*2],uvs[id*2+1]);}
     drawTriangle(ctx,img,u,p,alpha);
    }
    ctx.restore();
