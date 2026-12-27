@@ -1,7 +1,9 @@
 name: Stickman Remote Tasks
 on:
   push:
-    branches: [feature/style-registry-phase-5]
+    branches:
+      - feature/style-registry-phase-5
+      - feature/style-pipeline-v1
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,6 +13,15 @@ on:
         required: true
         type: choice
         options: [inspect, node_tests, python_compile, full_audit, render_video]
+      style_id:
+        description: "Visual style for render_video"
+        required: false
+        default: cinematic_historical_stickman
+        type: choice
+        options:
+          - cinematic_historical_stickman
+          - expressive_comic
+          - all_styles
 permissions:
   contents: read
 jobs:
@@ -22,6 +33,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Prepare reports
         run: mkdir -p reports
+      - name: Set up Python 3.11
+        if: inputs.task == 'full_audit' || inputs.task == 'render_video' || github.event_name == 'pull_request' || github.event_name == 'push'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Install FFmpeg and verify ffmpeg/ffprobe
         if: inputs.task == 'render_video' || github.event_name == 'pull_request' || github.event_name == 'push'
         run: |
@@ -70,29 +86,74 @@ jobs:
             done <<< "$files"
             if grep -q "FAILED:" reports/python.log; then echo 1 > reports/python.status; else echo 0 > reports/python.status; fi
           fi
-      - name: Render test video
+      - name: Install style registry test dependencies
+        if: inputs.task == 'full_audit' || inputs.task == 'render_video' || github.event_name == 'pull_request' || github.event_name == 'push'
+        run: |
+          cd "AI FILM STUDIO"
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run style registry contract tests
+        if: inputs.task == 'full_audit' || inputs.task == 'render_video' || github.event_name == 'pull_request' || github.event_name == 'push'
+        run: |
+          set +e
+          cd "AI FILM STUDIO"
+          python scripts/test_style_registry.py > ../reports/style-registry.log 2>&1
+          status=$?
+          echo "$status" > ../reports/style-registry.status
+          exit 0
+      - name: Render style-specific video exports
         if: inputs.task == 'render_video' || github.event_name == 'pull_request'
+        env:
+          SELECTED_STYLE_ID: ${{ inputs.style_id }}
         run: |
           set +e
           cd "AI FILM STUDIO"
           : > ../reports/video-render.log
-          python -m pip install --upgrade pip >> ../reports/video-render.log 2>&1
-          status=$?
-          if [ "$status" -eq 0 ]; then python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ "$status" -eq 0 ]; then python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ "$status" -eq 0 ]; then python scripts/test_style_registry.py >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ "$status" -eq 0 ]; then python scripts/build.py documentary_first_test --out master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ -f documentary_first_test/master.mp4 ]; then
-            python scripts/export.py documentary_first_test/master.mp4 --profile shorts --out exports/documentary-first-test.mp4 >> ../reports/video-render.log 2>&1
-            export_status=$?
-            if [ "$status" -eq 0 ]; then status=$export_status; fi
-          fi
-          if [ -f exports/documentary-first-test.mp4 ]; then
-            echo "### Export stream properties" >> ../reports/video-render.log
-            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels -show_entries format=duration -of default=noprint_wrappers=1 exports/documentary-first-test.mp4 >> ../reports/video-render.log 2>&1
-            echo "### FFmpeg ebur128 (integrated loudness and true peak)" >> ../reports/video-render.log
-            ffmpeg -hide_banner -i exports/documentary-first-test.mp4 -af ebur128=peak=true -f null - >> ../reports/video-render.log 2>&1
-          fi
+          selection="${SELECTED_STYLE_ID:-cinematic_historical_stickman}"
+          case "$selection" in
+            cinematic_historical_stickman|expressive_comic)
+              styles=("$selection")
+              ;;
+            all_styles)
+              styles=(cinematic_historical_stickman expressive_comic)
+              ;;
+            *)
+              echo "Unsupported style_id: $selection" >> ../reports/video-render.log
+              echo 1 > ../reports/video-render.status
+              exit 0
+              ;;
+          esac
+          status=0
+          mkdir -p exports style-renders
+          for style_id in "${styles[@]}"; do
+            echo "===== STYLE: $style_id =====" | tee -a ../reports/video-render.log
+            render_dir="style-renders/$style_id"
+            rm -rf "$render_dir"
+            mkdir -p "$render_dir"
+            cp -a documentary_first_test/. "$render_dir/"
+            python scripts/build.py "$render_dir" --out "master-$style_id.mp4" --style "$style_id" >> ../reports/video-render.log 2>&1
+            step_status=$?
+            if [ "$step_status" -ne 0 ]; then
+              status=$step_status
+              echo "BUILD FAILED: $style_id" >> ../reports/video-render.log
+              continue
+            fi
+            source_mp4="$render_dir/master-$style_id.mp4"
+            export_mp4="exports/documentary-first-test-$style_id.mp4"
+            python scripts/export.py "$source_mp4" --profile shorts --out "$export_mp4" >> ../reports/video-render.log 2>&1
+            step_status=$?
+            if [ "$step_status" -ne 0 ]; then
+              status=$step_status
+              echo "EXPORT FAILED: $style_id" >> ../reports/video-render.log
+              continue
+            fi
+            echo "### Export stream properties: $style_id" >> ../reports/video-render.log
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels -show_entries format=duration -of default=noprint_wrappers=1 "$export_mp4" >> ../reports/video-render.log 2>&1 || status=$?
+            echo "### FFmpeg ebur128 (integrated loudness and true peak): $style_id" >> ../reports/video-render.log
+            ffmpeg -hide_banner -i "$export_mp4" -af ebur128=peak=true -f null - >> ../reports/video-render.log 2>&1 || status=$?
+          done
           cd ..
           echo "$status" > reports/video-render.status
           exit 0
@@ -104,8 +165,9 @@ jobs:
             echo "- Branch: $GITHUB_REF_NAME"
             echo "- Commit: $GITHUB_SHA"
             echo "- Selected task: ${{ inputs.task }}"
+            echo "- Selected style: ${{ inputs.style_id || 'cinematic_historical_stickman' }}"
             echo "- Date: $(date -u)"
-            for check in inspect node-tests python video-render; do
+            for check in inspect node-tests python style-registry video-render; do
               if [ -f "reports/$check.status" ]; then
                 code=$(cat "reports/$check.status")
                 if [ "$code" = "0" ]; then echo "- $check: PASS"; else echo "- $check: FAIL (exit code $code)"; fi
@@ -119,14 +181,14 @@ jobs:
             echo "A successful render does not by itself certify visual quality or audio synchronization."
           } > reports/report.md
           cat reports/report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload diagnostic report and video
+      - name: Upload diagnostic report and style-specific exports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stickman-test-output
+          name: stickman-test-output-${{ inputs.style_id || 'default' }}
           path: |
             reports/
-            AI FILM STUDIO/exports/documentary-first-test.mp4
+            AI FILM STUDIO/exports/documentary-first-test-*.mp4
             AI FILM STUDIO/documentary_first_test/contact_sheet.jpg
           if-no-files-found: warn
           retention-days: 14
