@@ -14,7 +14,20 @@ function mk(w=W,h=H){const c=document.createElement('canvas');c.width=w;c.height
 const main=document.getElementById('c2d')||document.getElementById('c');const ctx=main.getContext('2d');
 // Layers are created on first use: layer('bg') etc.
 const L={tmp:mk(),tmp2:mk()};
-function clr(c){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';return x}
+function resetCanvasContext(x){
+ // A render may be requested in any timestamp order. Reset the complete 2D state,
+ // not only the transform/alpha fields, so one frame cannot contaminate the next.
+ if(typeof x.reset==='function')x.reset();
+ else{
+  x.setTransform(1,0,0,1,0,0);
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';
+  x.shadowColor='rgba(0,0,0,0)';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;
+  x.setLineDash([]);x.lineDashOffset=0;x.lineCap='butt';x.lineJoin='miter';
+ }
+ x.clearRect(0,0,W,H);
+ return x;
+}
+function clr(c){const x=c.getContext('2d');resetCanvasContext(x);return x}
 function camT(x,c,pf=1){const z=1+(c.z-1)*pf,cx=W/2+(c.x-W/2)*pf,cy=H/2+(c.y-H/2)*pf,roll=(c.roll||0)*pf;x.setTransform(1,0,0,1,W/2-cx,H/2-cy);x.translate(cx,cy);x.rotate(roll);x.scale(z,z);x.translate(-cx,-cy)}
 // layer(name,cam,parallax): clears the layer, applies the camera, returns the context.
 function layer(name,cam,pf=1){if(!L[name])L[name]=mk();const x=clr(L[name]);if(cam)camT(x,cam,pf);return x}
@@ -86,7 +99,7 @@ function cameraMotion(base,t,opts={}){
 }
 function shotAt(f){const c=FILM.cuts;let s=0;for(let i=0;i<c.length-1;i++)if(f>=c[i])s=i;return s}
 window.renderAt=function(t){const dur=FILM.dur;t=clamp(t,0,dur-1/60);const f=Math.round(t*FPS),s=shotAt(f),c=FILM.cuts,u=(f-c[s])/(c[s+1]-c[s]);
- REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const baseCam=FILM.cam(s,u,t),cam=cameraMotion(baseCam,t,FILM.camera?FILM.camera(s,u,t):{});FILM.draw(t,cam,s,u);
+ resetCanvasContext(ctx);REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const baseCam=FILM.cam(s,u,t),cam=cameraMotion(baseCam,t,FILM.camera?FILM.camera(s,u,t):{});FILM.draw(t,cam,s,u);
  if(typeof drawVisualEffects==='function')drawVisualEffects(ctx,t,FILM.effects?FILM.effects(t):[]);
  if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});
  if(typeof lightingPass==='function')lightingPass(ctx,t,FILM.lighting?FILM.lighting(t):{});
