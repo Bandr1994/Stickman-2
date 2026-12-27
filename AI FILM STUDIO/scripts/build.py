@@ -72,7 +72,7 @@ def main():
     f = ffmpeg()
     subprocess.run([f, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "silent.mp4"], cwd=folder, check=True)
     subprocess.run([f, "-y", "-loglevel", "error", "-i", "silent.mp4", "-i", "audio.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", str(o.crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", o.out], cwd=folder, check=True)
-    subprocess.run([sys.executable, str(SCRIPTS / "audit.py"), str(folder), o.out], check=False)
+    subprocess.run([sys.executable, str(SCRIPTS / "audit.py"), str(folder), o.out], check=True)
     print("OUTPUT", folder / o.out)
 
 
