@@ -1,5 +1,7 @@
 name: Stickman Remote Tasks
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       task:
@@ -32,7 +34,7 @@ jobs:
           } > reports/inspect.log 2>&1
           echo $? > reports/inspect.status
       - name: Run MCP Bridge tests
-        if: inputs.task == 'node_tests' || inputs.task == 'full_audit'
+        if: inputs.task == 'node_tests' || inputs.task == 'full_audit' || github.event_name == 'pull_request'
         run: |
           set +e
           if [ ! -f mcp-bridge/package.json ]; then
@@ -45,7 +47,7 @@ jobs:
           echo "$status" > reports/node-tests.status
           exit 0
       - name: Python compile check
-        if: inputs.task == 'python_compile' || inputs.task == 'full_audit'
+        if: inputs.task == 'python_compile' || inputs.task == 'full_audit' || github.event_name == 'pull_request'
         run: |
           set +e
           : > reports/python.log
@@ -60,7 +62,7 @@ jobs:
             if grep -q "FAILED:" reports/python.log; then echo 1 > reports/python.status; else echo 0 > reports/python.status; fi
           fi
       - name: Render test video
-        if: inputs.task == 'render_video'
+        if: inputs.task == 'render_video' || github.event_name == 'pull_request'
         run: |
           set +e
           cd "AI FILM STUDIO"
