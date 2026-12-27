@@ -40,6 +40,10 @@ The renderer reads the costume from `p.costume` first, then `ch.costume`. The wa
 - Add new garments as procedural vector paths so the project remains offline-capable and does not depend on paid APIs or remote assets.
 - Validate every new costume in a short 10-second portrait render before treating it as production-ready.
 
+## Channel language
+
+English is the default production language for the international YouTube and Instagram channels. Write episode topics, scripts, narration, on-screen titles, captions, metadata and audience-facing UI copy in English. Keep developer identifiers and code comments in English as well. User-facing progress explanations in ChatGPT may remain Arabic.
+
 ## Current scope
 
 This is the first wardrobe-system implementation, not a final historically validated costume library. Footwear variants, independently animated sleeves/cloaks, detailed props and visual preview sheets remain follow-up work.
