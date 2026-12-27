@@ -72,7 +72,20 @@ jobs:
           if [ "$status" -eq 0 ]; then python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1; status=$?; fi
           if [ "$status" -eq 0 ]; then python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1; status=$?; fi
           if [ "$status" -eq 0 ]; then python scripts/build.py documentary_first_test --out master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ "$status" -eq 0 ]; then python scripts/export.py documentary_first_test/master.mp4 --profile shorts --out exports/documentary-first-test.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
+          # build.py writes master.mp4 before audit.py exits non-zero for the
+          # known still-window findings. Export and measure audio regardless,
+          # while preserving the original build/audit failure status.
+          if [ -f documentary_first_test/master.mp4 ]; then
+            python scripts/export.py documentary_first_test/master.mp4 --profile shorts --out exports/documentary-first-test.mp4 >> ../reports/video-render.log 2>&1
+            export_status=$?
+            if [ "$status" -eq 0 ]; then status=$export_status; fi
+          fi
+          if [ -f exports/documentary-first-test.mp4 ]; then
+            echo "### Export stream properties" >> ../reports/video-render.log
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels -show_entries format=duration -of default=noprint_wrappers=1 exports/documentary-first-test.mp4 >> ../reports/video-render.log 2>&1
+            echo "### FFmpeg ebur128 (integrated loudness and true peak)" >> ../reports/video-render.log
+            ffmpeg -hide_banner -i exports/documentary-first-test.mp4 -af ebur128=peak=true -f null - >> ../reports/video-render.log 2>&1
+          fi
           cd ..
           echo "$status" > reports/video-render.status
           exit 0
