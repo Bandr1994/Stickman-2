@@ -17,6 +17,12 @@ on:
         required: false
         type: string
         default: ""
+      character_layer:
+        description: "Optional character drawing layer"
+        required: false
+        type: choice
+        default: standard
+        options: [standard, flork_alt]
       style_id:
         description: "Visual style for render_video"
         required: false
@@ -128,6 +134,7 @@ jobs:
         env:
           SELECTED_STYLE_ID: ${{ inputs.style_id }}
           DURATION_SECONDS: ${{ inputs.duration_seconds }}
+          CHARACTER_LAYER: ${{ inputs.character_layer }}
         run: |
           set +e
           cd "AI FILM STUDIO"
@@ -171,7 +178,11 @@ jobs:
               fi
               duration_args=(--duration "$DURATION_SECONDS")
             fi
-            python scripts/build.py "$render_dir" --out "master-$style_id.mp4" --style "$style_id" "${duration_args[@]}" >> ../reports/video-render.log 2>&1
+            layer_args=()
+            if [ "$CHARACTER_LAYER" = "flork_alt" ]; then
+              layer_args=(--character-layer flork_alt)
+            fi
+            python scripts/build.py "$render_dir" --out "master-$style_id.mp4" --style "$style_id" "${duration_args[@]}" "${layer_args[@]}" >> ../reports/video-render.log 2>&1
             step_status=$?
             if [ "$step_status" -ne 0 ]; then
               status=$step_status
