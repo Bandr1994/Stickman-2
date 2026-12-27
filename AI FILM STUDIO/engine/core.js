@@ -15,7 +15,7 @@ const main=document.getElementById('c2d')||document.getElementById('c');const ct
 // Layers are created on first use: layer('bg') etc.
 const L={tmp:mk(),tmp2:mk()};
 function clr(c){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';return x}
-function camT(x,c,pf=1){const z=1+(c.z-1)*pf,cx=W/2+(c.x-W/2)*pf,cy=H/2+(c.y-H/2)*pf;x.setTransform(z,0,0,z,W/2-cx*z,H/2-cy*z)}
+function camT(x,c,pf=1){const z=1+(c.z-1)*pf,cx=W/2+(c.x-W/2)*pf,cy=H/2+(c.y-H/2)*pf,roll=(c.roll||0)*pf;x.setTransform(1,0,0,1,W/2-cx,H/2-cy);x.translate(cx,cy);x.rotate(roll);x.scale(z,z);x.translate(-cx,-cy)}
 // layer(name,cam,parallax): clears the layer, applies the camera, returns the context.
 function layer(name,cam,pf=1){if(!L[name])L[name]=mk();const x=clr(L[name]);if(cam)camT(x,cam,pf);return x}
 function blit(dst,src,blur=0,alpha=1,mode='source-over'){dst.save();dst.globalAlpha=alpha;dst.globalCompositeOperation=mode;dst.filter=blur>.4?`blur(${blur}px)`:'none';dst.drawImage(src,0,0);dst.restore()}
@@ -44,9 +44,36 @@ let REPORT=null; // filled per frame for audit.py
 function report(id,p,extra={}){if(!REPORT)return;REPORT.people[id]=Object.assign({x:p.x,y:p.y,s:p.s,face:p.face||1,walk:!!p.walk,settle:!!p.settle,hand:p._h,over:p._over,elbow:p._e,tuck:p.tuck||{},world:p._w||null},extra)}
 // contact(name,a,b): two world points that must stay together (hand on prop). Audited to 3 px.
 function contact(name,a,b){if(REPORT)REPORT.contacts.push([name,a,b])}
+// ----- cinematic camera rig: deterministic, seek-safe camera movement -----
+// Camera coordinates describe the world point at screen center; zoom is c.z.
+function cameraEase(v){v=clamp(v);return v*v*(3-2*v)}
+function cameraKeyframes(t,keys){
+ if(!keys||!keys.length)return {};
+ if(t<=keys[0].t)return Object.assign({},keys[0]);
+ for(let i=1;i<keys.length;i++)if(t<keys[i].t){
+  const a=keys[i-1],b=keys[i],u=cameraEase((t-a.t)/(b.t-a.t)),o={};
+  for(const k of ['x','y','z','roll'])o[k]=lerp(a[k]??({x:W/2,y:H/2,z:1,roll:0}[k]),b[k]??({x:W/2,y:H/2,z:1,roll:0}[k]),u);
+  return o;
+ }
+ return Object.assign({},keys[keys.length-1]);
+}
+function cameraMotion(base,t,opts={}){
+ const c=Object.assign({x:W/2,y:H/2,z:1,roll:0},base||{}),strength=opts.strength??1;
+ if(opts.keys){const k=cameraKeyframes(t,opts.keys);for(const key of ['x','y','z','roll'])if(Number.isFinite(k[key]))c[key]=k[key]}
+ if(opts.target){const tx=opts.target.x??c.x,ty=opts.target.y??c.y,follow=clamp(opts.follow??1);c.x=lerp(c.x,tx,follow);c.y=lerp(c.y,ty,follow)}
+ c.x+=(opts.x||0)*strength;c.y+=(opts.y||0)*strength;c.z*=opts.zoom??1;c.roll+=(opts.roll||0)*strength;
+ const shake=opts.shake||0,rate=opts.shakeRate||17,fade=opts.shakeFade===undefined?1:clamp(opts.shakeFade);
+ if(shake){const envelope=fade*(.65+.35*Math.sin(t*1.7));c.x+=Math.sin(t*rate*1.13+1.2)*shake*strength*envelope;c.y+=Math.sin(t*rate*1.71)*shake*.62*strength*envelope;c.roll+=Math.sin(t*rate*.83)*shake*.00022*strength*envelope}
+ if(opts.mode==='push'){const p= cameraEase(opts.progress??0);c.z*=1+(opts.amount??.12)*p}
+ if(opts.mode==='pull'){const p=cameraEase(opts.progress??0);c.z*=1-(opts.amount??.12)*p}
+ if(opts.mode==='pan'){const p=cameraEase(opts.progress??0);c.x=lerp(opts.fromX??c.x,opts.toX??c.x,p)}
+ if(opts.mode==='crane'){const p=cameraEase(opts.progress??0);c.y=lerp(opts.fromY??c.y,opts.toY??c.y,p)}
+ c.z=clamp(c.z,.35,3.5);c.roll=clamp(c.roll,-.16,.16);
+ return c;
+}
 function shotAt(f){const c=FILM.cuts;let s=0;for(let i=0;i<c.length-1;i++)if(f>=c[i])s=i;return s}
 window.renderAt=function(t){const dur=FILM.dur;t=clamp(t,0,dur-1/60);const f=Math.round(t*FPS),s=shotAt(f),c=FILM.cuts,u=(f-c[s])/(c[s+1]-c[s]);
- REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const cam=FILM.cam(s,u,t);FILM.draw(t,cam,s,u);
+ REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const baseCam=FILM.cam(s,u,t),cam=cameraMotion(baseCam,t,FILM.camera?FILM.camera(s,u,t):{});FILM.draw(t,cam,s,u);
  if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});\n finish(ctx,t,FILM.warm?FILM.warm(t):0);const fi=FILM.fadeIn??.5,fo=FILM.fadeOut??.6;fadeTo(ctx,Math.max(fi>0?1-seg(t,0,fi):0,fo>0?seg(t,dur-fo,dur-.03):0));
  return REPORT};
 window.bootFilm=()=>{window.CUTF=FILM.cuts;window.DUR=FILM.dur;window.EVENTS=EVENTS;window.PLANTS=FILM.plants?FILM.plants():{};window.READY=true};
