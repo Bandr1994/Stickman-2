@@ -52,6 +52,7 @@
   if(w.accessory==='scroll'){x.fillStyle='#D8C49A';x.beginPath();x.roundRect(-TW/2+16,TH-105,28,88,8);x.fill();x.strokeStyle=w.belt;x.lineWidth=4;x.strokeRect(-TW/2+16,TH-105,28,88)}
   if(w.accessory==='sash'){x.strokeStyle=w.trim;x.lineWidth=24;x.beginPath();x.moveTo(-65,80);x.lineTo(55,TH+110);x.stroke()}
   if(w.accessory==='tablet'){x.fillStyle='#B77D4C';x.fillRect(48,TH-5,35,65);x.strokeStyle='#E7C98A';x.lineWidth=3;for(let i=0;i<3;i++){x.beginPath();x.moveTo(54,TH+12+i*14);x.lineTo(76,TH+12+i*14);x.stroke()}}
+  if(w.accessory==='rope'){x.strokeStyle='#D8B77F';x.lineWidth=9;x.beginPath();x.ellipse(-TW/2+30,TH-82,24,34,.15,0,Math.PI*2);x.stroke();x.beginPath();x.moveTo(-TW/2+8,TH-82);x.quadraticCurveTo(-TW/2-5,TH-55,-TW/2+18,TH-38);x.stroke()}
   x.restore();
  }
  function headwear(x,ch,p){
@@ -60,6 +61,10 @@
   if(id==='mesopotamian_scribe'||id==='scholar'){
    x.fillStyle=w.head;x.beginPath();x.moveTo(-88,-56);x.quadraticCurveTo(-100,-145,0,-150);x.quadraticCurveTo(100,-145,88,-56);x.quadraticCurveTo(0,-28,-88,-56);x.fill();
    x.strokeStyle=w.trim;x.lineWidth=9;x.beginPath();x.moveTo(-86,-62);x.quadraticCurveTo(0,-35,86,-62);x.stroke();
+  }else if(id==='ancient_builder'){
+   x.fillStyle=w.cloth;x.beginPath();x.moveTo(-94,-62);x.quadraticCurveTo(-110,-148,0,-154);x.quadraticCurveTo(110,-148,94,-62);x.quadraticCurveTo(0,-34,-94,-62);x.fill();
+   x.strokeStyle=w.trim;x.lineWidth=13;x.beginPath();x.moveTo(-94,-64);x.quadraticCurveTo(0,-28,94,-64);x.stroke();
+   x.fillStyle=w.head;x.beginPath();x.moveTo(68,-62);x.quadraticCurveTo(120,-12,88,34);x.lineTo(60,20);x.closePath();x.fill();
   }else if(id==='prehistoric_hunter'){
    x.fillStyle=w.head;x.beginPath();x.ellipse(0,-66,108,34,0,Math.PI,Math.PI*2);x.lineTo(95,-45);x.quadraticCurveTo(0,-18,-95,-45);x.closePath();x.fill();
   }else if(id==='egyptian_worker'){
