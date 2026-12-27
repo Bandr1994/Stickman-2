@@ -1,0 +1,234 @@
+CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT
+
+Project: Stickman Video Director
+Production Mode: AI Cinematic Director — Fully Automatic Intelligent Style Engine
+Target Duration: 60 Seconds
+Aspect Ratio: 16:9
+Resolution: 4K if supported, otherwise highest available
+Frame Rate: 24 FPS
+Genre: Historical Action / Thriller / Emotional Drama
+Setting: A fictional European railway town, 1890
+Visual Style: Automatically select the most suitable cinematic art style based on the story. Maintain consistent characters, costumes, environments, and visual continuity across all scenes.
+Narrative Language: English
+Narrator: Deep male cinematic voice, dramatic and emotionally expressive
+Editing: Fast-paced cinematic storytelling with clear visual transitions.
+
+1. MAIN STORY
+
+In 1890, a passenger train is preparing to leave a small railway town during a violent storm.
+
+A young railway worker named Arthur discovers that a mysterious passenger has secretly placed an explosive device beneath the train.
+
+With only sixty seconds before departure, Arthur must stop the train, save the passengers, and uncover the identity of the saboteur.
+
+But the real danger is much closer than he thinks.
+
+2. CHARACTER BIBLE
+
+Create original, reusable character designs and maintain exact visual consistency throughout the production.
+
+ARTHUR — The Hero
+
+	•	Young adult male, slim athletic build.
+	•	Dark brown hair, determined eyes.
+	•	Wears a dark railway worker uniform, leather gloves, and a brown shoulder bag.
+	•	Brave, intelligent, compassionate.
+	•	Movement: Fast, decisive, physically expressive.
+
+VICTOR — The Mysterious Passenger
+
+	•	Tall, thin man.
+	•	Black long coat, dark hat, pale face.
+	•	Carries a silver pocket watch.
+	•	Calm, calculating, deceptive.
+	•	Movement: Controlled and unsettling.
+
+EMILY — The Little Girl
+
+	•	Eight-year-old girl.
+	•	Red scarf, beige coat, small brown suitcase.
+	•	Innocent, frightened, courageous.
+	•	Movement: Natural childlike gestures.
+
+THE CONDUCTOR
+
+	•	Middle-aged man.
+	•	Navy railway uniform, black cap, thick mustache.
+	•	Responsible and serious.
+
+Do not change character faces, clothing, proportions, colors, or accessories between scenes.
+
+3. STORYBOARD — 60 SECONDS
+
+Create approximately 20–24 cinematic shots, with rapid but understandable storytelling.
+
+ACT 1 — THE DISCOVERY (00:00–00:15)
+
+Scene 01 — 00:00–00:03
+Wide aerial shot of an 1890 railway station during a violent thunderstorm. A steam train waits at the platform. Lightning illuminates the town.
+
+Scene 02 — 00:03–00:05
+Close-up of the station clock. Its hands approach midnight. The train whistle blows.
+
+Scene 03 — 00:05–00:08
+Arthur runs beneath the train while checking a mechanical component. He suddenly notices a strange metal device attached underneath.
+
+Scene 04 — 00:08–00:11
+Extreme close-up of a ticking timer. Red warning light reflects in Arthur’s eyes.
+
+Scene 05 — 00:11–00:15
+Arthur looks toward the passenger windows. Inside, Emily waves happily at her mother. Arthur realizes the train is full of innocent passengers.
+
+ACT 2 — THE CHASE (00:15–00:35)
+
+Scene 06 — 00:15–00:18
+Arthur races toward the conductor, shouting a warning. The conductor looks confused.
+
+Scene 07 — 00:18–00:20
+Victor watches from behind a station pillar. He checks his silver pocket watch and smiles.
+
+Scene 08 — 00:20–00:23
+Arthur spots Victor and immediately recognizes him as the suspicious passenger from earlier.
+
+Scene 09 — 00:23–00:26
+Victor suddenly runs through the crowded station. Arthur chases him, pushing past luggage carts and passengers.
+
+Scene 10 — 00:26–00:29
+Dynamic tracking shot as Victor jumps over a moving luggage trolley. Arthur slides beneath it.
+
+Scene 11 — 00:29–00:32
+Victor climbs onto the moving train. Arthur grabs the handrail just before the train leaves the station.
+
+Scene 12 — 00:32–00:35
+Arthur climbs onto the train roof as rain and lightning surround him. The train accelerates into the darkness.
+
+ACT 3 — THE RACE AGAINST TIME (00:35–00:52)
+
+Scene 13 — 00:35–00:38
+Arthur crawls across the roof. Wind nearly throws him off. The camera follows from a dramatic overhead angle.
+
+Scene 14 — 00:38–00:41
+Inside the train, Emily notices Victor entering an empty compartment. She sees him drop a small metal key.
+
+Scene 15 — 00:41–00:44
+Arthur reaches the explosive device. The timer shows only ten seconds remaining.
+
+Scene 16 — 00:44–00:47
+Arthur tries to remove the device, but discovers two wires and a locked mechanism. His hands shake.
+
+Scene 17 — 00:47–00:49
+Emily opens the compartment door and finds the silver key. She runs toward Arthur’s carriage.
+
+Scene 18 — 00:49–00:52
+Arthur catches the key through an open window. He unlocks the device just as the timer reaches its final second.
+
+ACT 4 — THE TWIST (00:52–01:00)
+
+Scene 19 — 00:52–00:55
+The timer stops. Arthur collapses in relief. The train continues through the storm.
+
+Scene 20 — 00:55–00:57
+The camera cuts to Victor standing inside the last carriage. He removes his hat, revealing a second identical silver pocket watch.
+
+Scene 21 — 00:57–01:00
+Extreme close-up of Victor smiling. He presses a hidden button. A second ticking sound begins beneath the train.
+
+Cut to black.
+
+END CARD:
+“THE DANGER WAS NEVER JUST ONE MAN.”
+
+4. CINEMATIC DIRECTION
+
+	•	Use varied camera language: aerial shots, close-ups, extreme close-ups, tracking shots, low angles, overhead shots, and dramatic wide shots.
+	•	Use motivated camera movement rather than random movement.
+	•	Keep action readable despite the fast pacing.
+	•	Use cinematic motion blur only when appropriate.
+	•	Use realistic steam, rain, smoke, sparks, lightning, and environmental movement.
+	•	Maintain spatial continuity between shots.
+	•	Use match cuts, whip pans, hard cuts, and sound bridges where appropriate.
+	•	Avoid repetitive camera angles.
+	•	Ensure every shot advances the story.
+
+5. AUDIO PLAN
+
+Create a multi-layer audio design:
+
+Narration
+
+	•	Deep male cinematic narrator.
+	•	Dramatic, urgent delivery.
+	•	Natural pauses that match the action.
+	•	Narration must fit within the 60-second runtime.
+
+Music
+
+	•	Cinematic orchestral suspense soundtrack.
+	•	Begins with mysterious low strings.
+	•	Builds with percussion during the chase.
+	•	Reaches a dramatic climax during the countdown.
+	•	Ends with a sudden suspenseful musical sting.
+
+Sound Effects
+
+	•	Heavy rain and thunder.
+	•	Steam locomotive whistle.
+	•	Train wheels and railway movement.
+	•	Ticking mechanical timer.
+	•	Running footsteps.
+	•	Metal impacts.
+	•	Wind on the train roof.
+	•	Mechanical clicks.
+	•	Final suspenseful ticking sound.
+
+Audio Mixing
+
+	•	Dialogue and narration must remain intelligible.
+	•	Music must not overpower speech.
+	•	Synchronize sound effects precisely with visible actions.
+
+6. SUBTITLES
+
+	•	English subtitles.
+	•	One line per subtitle.
+	•	Accurate synchronization with narration and dialogue.
+	•	Clean cinematic typography.
+	•	Do not cover important visual elements.
+	•	No invented dialogue or narration.
+	•	If narration is not requested during final production, do not add it automatically.
+
+7. PRODUCTION INTELLIGENCE
+
+Before generating any video:
+
+	1.	Analyze the complete story.
+	2.	Calculate narration duration and shot timing.
+	3.	Create a detailed Story Outline.
+	4.	Generate Character Reference Sheets.
+	5.	Create the Audio Plan.
+	6.	Generate a complete Storyboard.
+	7.	Create an independent, production-ready prompt for every shot.
+	8.	Check character consistency and scene continuity.
+	9.	Verify that all events fit within exactly 60 seconds.
+	10.	Identify any production limitations or unsupported features.
+
+IMPORTANT: Present the complete production plan for my approval before starting video generation or consuming any generation credits.
+
+Do not automatically use paid services. Prefer suitable free providers when available. Ask for my explicit approval before using any paid provider or consuming paid credits.
+
+8. FINAL QUALITY CONTROL
+
+Before final export, verify:
+
+	•	Total duration: 60 seconds.
+	•	All 21 shots are included, unless the director proposes a better timing-preserving shot structure.
+	•	Character appearances remain consistent.
+	•	No missing or duplicated scenes.
+	•	No unexplained changes in clothing, location, or props.
+	•	Audio and subtitles are synchronized.
+	•	The final twist is visually understandable.
+	•	No black frames, corrupted frames, or broken transitions.
+	•	The ending is dramatic and intentional.
+
+FINAL OBJECTIVE:
+Produce a professional, fast-paced, emotionally engaging, cinematic 60-second short film that feels like a complete movie rather than a random collection of AI-generated clips.

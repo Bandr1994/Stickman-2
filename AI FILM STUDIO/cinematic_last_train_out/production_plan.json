@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "director": "AI Cinematic Director",
+  "title": "CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT",
+  "status": "approved_for_prompt_generation",
+  "created_at": "2026-11-28T23:04:47.086123+00:00",
+  "automatic_style_selection": {
+    "mode": "automatic",
+    "style_code": "A5",
+    "style_name": "Historical cartoon",
+    "style_direction": "Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.",
+    "reason": "Selected from story keywords and narrative context; user may override manually."
+  },
+  "format": {
+    "aspect_ratio": "16:9",
+    "target_duration_seconds": 60.0,
+    "duration_is_estimate": true
+  },
+  "story_outline": [
+    "Opening hook: establish the central danger, question or promise immediately.",
+    "Escalation: show the consequences and deepen the audience's understanding.",
+    "Turning point: reveal the key relationship, discovery or reversal.",
+    "Climax: stage the decisive conflict or emotional choice.",
+    "Ending: resolve or deliberately hold the final question, matching the supplied ending."
+  ],
+  "characters": [
+    {
+      "name": "ARTHUR",
+      "visual_identity": "Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.",
+      "reference_id": "arthur"
+    },
+    {
+      "name": "VICTOR",
+      "visual_identity": "Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.",
+      "reference_id": "victor"
+    },
+    {
+      "name": "EMILY",
+      "visual_identity": "Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.",
+      "reference_id": "emily"
+    },
+    {
+      "name": "THE CONDUCTOR",
+      "visual_identity": "Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.",
+      "reference_id": "the_conductor"
+    }
+  ],
+  "audio_plan": {
+    "narration": "Use the supplied narration word-for-word; preserve line breaks as subtitle units.",
+    "voice_direction": "Choose pace and delivery to fit the story; calculate spoken duration before locking the edit.",
+    "music": "Select or propose a licensed/owned music bed only when requested; shape intensity around story beats.",
+    "sound_effects": "Map requested diegetic effects to exact scene beats; avoid adding unrelated effects.",
+    "ambience": "Use restrained location ambience where it supports continuity.",
+    "mix": "Keep narration intelligible; duck music under speech; deliver separate stems where supported.",
+    "mood": "tense and dramatic",
+    "silent_scene_numbers": [],
+    "narration_word_count": 16,
+    "estimated_narration_seconds": 6.8,
+    "explicit_silent_scene_seconds": 0,
+    "end_card_hold_seconds": 0,
+    "estimated_minimum_timeline_seconds": 6.8,
+    "timing_check": "Estimated narration and specified holds total at least 6.8s within the 60.0s target; allow additional pauses and transitions."
+  },
+  "storyboard": [
+    {
+      "scene": 1,
+      "time_estimate_seconds": 3.95,
+      "visual_brief": "00:00-00:03 Wide aerial shot of an 1890 railway station during a violent thunderstorm. A steam train waits at the platform. Lightning illuminates the town.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 2,
+      "time_estimate_seconds": 2.43,
+      "visual_brief": "00:03-00:05 Close-up of the station clock. The hands approach midnight. The train whistle blows.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 3,
+      "time_estimate_seconds": 3.19,
+      "visual_brief": "00:05-00:08 Arthur runs beneath the train and checks a mechanical component. He notices a strange metal device attached underneath.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 4,
+      "time_estimate_seconds": 2.43,
+      "visual_brief": "00:08-00:11 Extreme close-up of a ticking timer. Red warning light reflects in Arthur's eyes.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 5,
+      "time_estimate_seconds": 3.65,
+      "visual_brief": "00:11-00:15 Arthur looks toward the passenger windows. Emily waves happily at her mother. Arthur realizes the train is full of innocent passengers.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 6,
+      "time_estimate_seconds": 2.43,
+      "visual_brief": "00:15-00:18 Arthur races toward the conductor and shouts a warning. The conductor looks confused.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 7,
+      "time_estimate_seconds": 2.58,
+      "visual_brief": "00:18-00:20 Victor watches behind a station pillar. He checks his silver pocket watch and smiles.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 8,
+      "time_estimate_seconds": 2.28,
+      "visual_brief": "00:20-00:23 Arthur spots Victor and recognizes him as the suspicious passenger from earlier.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 9,
+      "time_estimate_seconds": 2.73,
+      "visual_brief": "00:23-00:26 Victor runs through the crowded station. Arthur chases him, pushing past luggage carts and passengers.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 10,
+      "time_estimate_seconds": 2.73,
+      "visual_brief": "00:26-00:29 Dynamic tracking shot as Victor jumps over a moving luggage trolley. Arthur slides beneath it.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 11,
+      "time_estimate_seconds": 2.43,
+      "visual_brief": "00:29-00:32 Victor climbs onto the moving train. Arthur grabs the handrail just before departure.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 12,
+      "time_estimate_seconds": 3.04,
+      "visual_brief": "00:32-00:35 Arthur climbs onto the train roof as rain and lightning surround him. The train accelerates into darkness.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 13,
+      "time_estimate_seconds": 2.58,
+      "visual_brief": "00:35-00:38 Arthur crawls across the roof. Wind nearly throws him off. The camera follows overhead.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 14,
+      "time_estimate_seconds": 3.19,
+      "visual_brief": "00:38-00:41 Inside the train, Emily notices Victor entering an empty compartment. She sees him drop a small metal key.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 15,
+      "time_estimate_seconds": 2.13,
+      "visual_brief": "00:41-00:44 Arthur reaches the explosive device. The timer shows ten seconds remaining.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 16,
+      "time_estimate_seconds": 3.04,
+      "visual_brief": "00:44-00:47 Arthur tries to remove the device but finds two wires and a locked mechanism. His hands shake.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 17,
+      "time_estimate_seconds": 2.73,
+      "visual_brief": "00:47-00:49 Emily opens the compartment door and finds the silver key. She runs toward Arthur's carriage.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 18,
+      "time_estimate_seconds": 3.34,
+      "visual_brief": "00:49-00:52 Arthur catches the key through an open window. He unlocks the device as the timer reaches its final second.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 19,
+      "time_estimate_seconds": 2.43,
+      "visual_brief": "00:52-00:55 The timer stops. Arthur collapses in relief. The train continues through the storm.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 20,
+      "time_estimate_seconds": 3.04,
+      "visual_brief": "00:55-00:57 Victor stands inside the last carriage. He removes his hat, revealing a second identical silver pocket watch.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    },
+    {
+      "scene": 21,
+      "time_estimate_seconds": 3.65,
+      "visual_brief": "00:57-01:00 Extreme close-up of Victor smiling. He presses a hidden button. A second ticking sound begins beneath the train. Cut to black.",
+      "camera": "Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.",
+      "motion": "Continuous motivated character/environment motion; avoid static slideshow frames.",
+      "audio_cue": "Follow the audio plan and supplied script timing."
+    }
+  ],
+  "narration_text": "No narration script has been supplied. Narration is optional and must not be invented without authorization.",
+  "source_brief": "CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT\n\nDuration is 60 seconds\nAspect Ratio: 16:9\nFrame Rate: 24 FPS\n\nIn 1890, a passenger train is preparing to leave a small railway town during a violent storm. Railway worker Arthur discovers a bomb beneath the train with sixty seconds before departure. He must stop the train, save the passengers, and identify the saboteur. The real danger is closer than he thinks.\n\nCHARACTERS\n- ARTHUR — Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.\n- VICTOR — Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.\n- EMILY — Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.\n- THE CONDUCTOR — Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.\n\nSTORYBOARD\n1. 00:00-00:03 Wide aerial shot of an 1890 railway station during a violent thunderstorm. A steam train waits at the platform. Lightning illuminates the town.\n2. 00:03-00:05 Close-up of the station clock. The hands approach midnight. The train whistle blows.\n3. 00:05-00:08 Arthur runs beneath the train and checks a mechanical component. He notices a strange metal device attached underneath.\n4. 00:08-00:11 Extreme close-up of a ticking timer. Red warning light reflects in Arthur's eyes.\n5. 00:11-00:15 Arthur looks toward the passenger windows. Emily waves happily at her mother. Arthur realizes the train is full of innocent passengers.\n6. 00:15-00:18 Arthur races toward the conductor and shouts a warning. The conductor looks confused.\n7. 00:18-00:20 Victor watches behind a station pillar. He checks his silver pocket watch and smiles.\n8. 00:20-00:23 Arthur spots Victor and recognizes him as the suspicious passenger from earlier.\n9. 00:23-00:26 Victor runs through the crowded station. Arthur chases him, pushing past luggage carts and passengers.\n10. 00:26-00:29 Dynamic tracking shot as Victor jumps over a moving luggage trolley. Arthur slides beneath it.\n11. 00:29-00:32 Victor climbs onto the moving train. Arthur grabs the handrail just before departure.\n12. 00:32-00:35 Arthur climbs onto the train roof as rain and lightning surround him. The train accelerates into darkness.\n13. 00:35-00:38 Arthur crawls across the roof. Wind nearly throws him off. The camera follows overhead.\n14. 00:38-00:41 Inside the train, Emily notices Victor entering an empty compartment. She sees him drop a small metal key.\n15. 00:41-00:44 Arthur reaches the explosive device. The timer shows ten seconds remaining.\n16. 00:44-00:47 Arthur tries to remove the device but finds two wires and a locked mechanism. His hands shake.\n17. 00:47-00:49 Emily opens the compartment door and finds the silver key. She runs toward Arthur's carriage.\n18. 00:49-00:52 Arthur catches the key through an open window. He unlocks the device as the timer reaches its final second.\n19. 00:52-00:55 The timer stops. Arthur collapses in relief. The train continues through the storm.\n20. 00:55-00:57 Victor stands inside the last carriage. He removes his hat, revealing a second identical silver pocket watch.\n21. 00:57-01:00 Extreme close-up of Victor smiling. He presses a hidden button. A second ticking sound begins beneath the train. Cut to black.\n\nNARRATION\nNo narration script has been supplied. Narration is optional and must not be invented without authorization.\n\nAUDIO PLAN\nUse low strings at the opening, percussion during the chase, and a dramatic climax during the countdown. Add heavy rain, thunder, locomotive whistle, wheels, ticking timer, running footsteps, metal impacts, roof wind, and mechanical clicks. End with a sudden suspenseful sting. Keep any approved narration intelligible and separate effects from the music bed.\n",
+  "generation_prompts_status": "unlocked",
+  "production_safety": {
+    "external_generation_started": false,
+    "paid_services_require_separate_explicit_cost_approval": true,
+    "external_upload_requires_explicit_approval": true,
+    "reusable_audio_subtitles_not_auto_attached": true
+  },
+  "approved_at": "2026-11-28T23:04:54.553300+00:00",
+  "scene_generation_prompts": [
+    {
+      "scene": 1,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:00-00:03 Wide aerial shot of an 1890 railway station during a violent thunderstorm. A steam train waits at the platform. Lightning illuminates the town. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.95s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 2,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:03-00:05 Close-up of the station clock. The hands approach midnight. The train whistle blows. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.43s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 3,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:05-00:08 Arthur runs beneath the train and checks a mechanical component. He notices a strange metal device attached underneath. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.19s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 4,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:08-00:11 Extreme close-up of a ticking timer. Red warning light reflects in Arthur's eyes. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.43s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 5,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:11-00:15 Arthur looks toward the passenger windows. Emily waves happily at her mother. Arthur realizes the train is full of innocent passengers. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.65s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 6,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:15-00:18 Arthur races toward the conductor and shouts a warning. The conductor looks confused. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.43s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 7,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:18-00:20 Victor watches behind a station pillar. He checks his silver pocket watch and smiles. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.58s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 8,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:20-00:23 Arthur spots Victor and recognizes him as the suspicious passenger from earlier. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.28s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 9,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:23-00:26 Victor runs through the crowded station. Arthur chases him, pushing past luggage carts and passengers. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.73s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 10,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:26-00:29 Dynamic tracking shot as Victor jumps over a moving luggage trolley. Arthur slides beneath it. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.73s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 11,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:29-00:32 Victor climbs onto the moving train. Arthur grabs the handrail just before departure. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.43s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 12,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:32-00:35 Arthur climbs onto the train roof as rain and lightning surround him. The train accelerates into darkness. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.04s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 13,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:35-00:38 Arthur crawls across the roof. Wind nearly throws him off. The camera follows overhead. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.58s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 14,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:38-00:41 Inside the train, Emily notices Victor entering an empty compartment. She sees him drop a small metal key. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.19s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 15,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:41-00:44 Arthur reaches the explosive device. The timer shows ten seconds remaining. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.13s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 16,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:44-00:47 Arthur tries to remove the device but finds two wires and a locked mechanism. His hands shake. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.04s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 17,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:47-00:49 Emily opens the compartment door and finds the silver key. She runs toward Arthur's carriage. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.73s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 18,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:49-00:52 Arthur catches the key through an open window. He unlocks the device as the timer reaches its final second. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.34s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 19,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:52-00:55 The timer stops. Arthur collapses in relief. The train continues through the storm. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 2.43s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 20,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:55-00:57 Victor stands inside the last carriage. He removes his hat, revealing a second identical silver pocket watch. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.04s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    },
+    {
+      "scene": 21,
+      "prompt": "Create one self-contained animated scene for the original film ‘CINEMATIC PRODUCTION TEST — THE LAST TRAIN OUT’. Scene action: 00:57-01:00 Extreme close-up of Victor smiling. He presses a hidden button. A second ticking sound begins beneath the train. Cut to black. Global style: Original historical cartoon: period-accurate settings, expressive round-headed characters, bold ink outlines and cinematic period lighting.. Character reference identities: ARTHUR [arthur]: Young adult male, slim athletic build. Dark brown hair, determined eyes. Dark railway worker uniform, leather gloves, brown shoulder bag. Brave, intelligent, compassionate.; VICTOR [victor]: Tall, thin man. Black long coat, dark hat, pale face. Silver pocket watch. Calm, calculating, deceptive.; EMILY [emily]: Eight-year-old girl. Red scarf, beige coat, brown suitcase. Innocent, frightened, courageous.; THE CONDUCTOR [the_conductor]: Middle-aged man. Navy railway uniform, black cap, thick mustache. Serious and responsible.. Continuity: preserve faces, clothing, proportions, props, set geography, lighting logic and screen direction; do not redesign characters. Camera: Choose framing and movement that clarify the action; vary shot scale while preserving screen direction.. Motion: Continuous motivated character/environment motion; avoid static slideshow frames.. Audio cue: Follow the audio plan and supplied script timing.. Approximate scene duration: 3.65s. Aspect ratio: 16:9. Preserve any supplied narration/subtitle wording exactly; do not add dialogue, captions or plot facts not in the approved script."
+    }
+  ]
+}

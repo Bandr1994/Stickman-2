@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "policy": "no-provider-is-called-without-explicit-selection-and-cost-review",
+  "providers": [
+    {"id":"google_veo","name":"Google Veo / Flow","category":"video","env":"GOOGLE_API_KEY","integration":"not_configured","billing":"check_provider_pricing"},
+    {"id":"runway","name":"Runway","category":"video","env":"RUNWAY_API_KEY","integration":"not_configured","billing":"check_provider_pricing"},
+    {"id":"openai","name":"OpenAI image / media APIs","category":"image","env":"OPENAI_API_KEY","integration":"not_configured","billing":"check_provider_pricing"},
+    {"id":"elevenlabs","name":"ElevenLabs","category":"voice","env":"ELEVENLABS_API_KEY","integration":"not_configured","billing":"check_provider_pricing"},
+    {"id":"local_code","name":"Local Code Engine","category":"local","env":null,"integration":"built_in","billing":"no_external_generation_fee"}
+  ]
+}

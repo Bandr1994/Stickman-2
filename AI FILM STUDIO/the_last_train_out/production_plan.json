@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "director": "AI Cinematic Director",
+  "title": "THE LAST TRAIN OUT",
+  "status": "awaiting_user_review",
+  "production_mode": "pre-production only; external generator handoff",
+  "target_generator": "Google Flow — Veo 3.1 Lite",
+  "format": {
+    "aspect_ratio": "16:9",
+    "target_duration_seconds": 56,
+    "clip_duration_seconds": 8,
+    "clip_count": 7
+  },
+  "visual_direction": "Original cinematic historical animation; expressive grounded characters; period-authentic 1890 railway environment; storm-night contrast easing into dawn.",
+  "characters": [
+    {
+      "name": "Elias",
+      "age": "early 30s",
+      "appearance": "Lean build, weathered face, dark railway coat, waistcoat and worn cap.",
+      "continuity_lock": "Same face, age, clothing, cap and proportions in every appearance."
+    },
+    {
+      "name": "The Conductor",
+      "age": "late 50s",
+      "appearance": "Grey moustache, navy railway uniform and brass buttons.",
+      "continuity_lock": "Same face, moustache, uniform and proportions in every appearance."
+    }
+  ],
+  "storyboard": [
+    {
+      "clip": 1,
+      "start": "00:00",
+      "end": "00:08",
+      "title": "The Last Departure",
+      "beat": "Storm lashes the station; waiting train and families approach.",
+      "framing": "Wide establishing master",
+      "camera": "Slow push-in"
+    },
+    {
+      "clip": 2,
+      "start": "00:08",
+      "end": "00:16",
+      "title": "The Threat",
+      "beat": "Elias spots armed riders in the distance and turns toward the train.",
+      "framing": "Medium Elias shot to over-shoulder reveal",
+      "camera": "Controlled reveal and settle"
+    },
+    {
+      "clip": 3,
+      "start": "00:16",
+      "end": "00:24",
+      "title": "The Broken Signal",
+      "beat": "Elias discovers the damaged departure signal in the cabin.",
+      "framing": "Interior medium close-up",
+      "camera": "Subtle forward move"
+    },
+    {
+      "clip": 4,
+      "start": "00:24",
+      "end": "00:32",
+      "title": "The Decision",
+      "beat": "Conductor warns time is short; Elias runs to the locomotive controls.",
+      "framing": "Medium two-shot",
+      "camera": "Short follow movement"
+    },
+    {
+      "clip": 5,
+      "start": "00:32",
+      "end": "00:40",
+      "title": "The Locomotive Wakes",
+      "beat": "Elias operates controls; steam surges and wheels begin turning.",
+      "framing": "Control insert widening to medium locomotive view",
+      "camera": "Smooth motivated widen"
+    },
+    {
+      "clip": 6,
+      "start": "00:40",
+      "end": "00:48",
+      "title": "The Escape",
+      "beat": "Train departs; Conductor helps families board; riders remain behind.",
+      "framing": "Wide side-tracking platform shot",
+      "camera": "Track with departing train"
+    },
+    {
+      "clip": 7,
+      "start": "00:48",
+      "end": "00:56",
+      "title": "First Light",
+      "beat": "Elias watches the station recede as dawn breaks; relief settles in.",
+      "framing": "Rear-platform medium close-up to wider reveal",
+      "camera": "Gentle slow pull-back"
+    }
+  ],
+  "audio_plan": {
+    "narration": "Deep, restrained male English voice-over. No narration script was supplied; do not invent narration wording.",
+    "sound_design": [
+      "Rain and wind",
+      "Distant locomotive steam and metal creaks",
+      "Restrained distant hoofbeats",
+      "Signal mechanism rattle",
+      "Steam release and wheel movement",
+      "Platform ambience",
+      "Quieter wind and locomotive rhythm at dawn"
+    ],
+    "music": "Optional restrained cinematic score, rising through clips 4–6 and resolving gently in clip 7; use only rights-cleared music.",
+    "subtitles": "Not included or generated unless separately requested."
+  },
+  "assembly": "Generate and review each clip separately, then arrange approved clips 1–7 in order in an external editor. Add separately approved audio/subtitles only if requested.",
+  "safety": {
+    "video_generated": false,
+    "external_service_contacted": false,
+    "credits_spent": false,
+    "external_upload_performed": false,
+    "awaiting_user_review": true
+  }
+}

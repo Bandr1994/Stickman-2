@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "id": "stickmanMcpToken",
+      "type": "promptString",
+      "description": "Bearer token from mcp-bridge/.mcp-token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "stickman-mcp-bridge": {
+      "type": "http",
+      "url": "http://127.0.0.1:3333/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:stickmanMcpToken}"
+      }
+    }
+  }
+}

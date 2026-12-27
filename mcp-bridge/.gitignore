@@ -1,0 +1,6 @@
+.env
+.mcp-token
+node_modules/
+logs/*
+!logs/.gitkeep
+.mcp-backups/

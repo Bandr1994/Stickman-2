@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.sfxcache/
+node_modules/
+exports/
+*.mp4
+*.webm
+*.wav
+*.log
+shots/
+film.json
+list.txt
+silent.mp4
+contact_sheet.jpg
+
+# Local provider account/quota notes (no credentials)
+studio/provider_accounts.local.json

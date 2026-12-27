@@ -1,0 +1,19 @@
+Extract the newly uploaded ZIP archive stickman-video-director-cinematic-director.zip into the existing project workspace.
+Instructions:
+	1.	Identify the uploaded ZIP file and inspect its contents before extraction.
+	2.	Extract all files into the existing project directory.
+	3.	Preserve the existing project structure.
+	4.	Do not overwrite existing files blindly. Compare files and merge changes carefully.
+	5.	Preserve all existing API keys, environment variables, secrets, integrations, and configuration files.
+	6.	Do not delete existing files, folders, databases, or user data.
+	7.	Integrate the new AI Cinematic Director features into the existing application.
+	8.	Install any missing dependencies.
+	9.	Run the available tests and check for errors.
+	10.	Fix any compatibility issues caused by the integration.
+IMPORTANT:
+	•	Do not expose, print, or modify API secrets.
+	•	Do not remove existing integrations.
+	•	Do not deploy or publish the project yet.
+	•	Do not start paid API services or generate videos.
+When finished, provide a clear report of extracted files, modified files, installed dependencies, test results, and any remaining issues.
+Start by inspecting the archive and current project structure.

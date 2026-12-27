@@ -191,6 +191,8 @@ jobs:
             ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels -show_entries format=duration -of default=noprint_wrappers=1 "$export_mp4" >> ../reports/video-render.log 2>&1 || status=$?
             archive="exports/documentary-first-test-$style_id.zip"
             zip -j -q "$archive" "$export_mp4"
+            archive="exports/documentary-first-test-$style_id.zip"
+            zip -j -q "$archive" "$export_mp4"
             echo "### FFmpeg ebur128 (integrated loudness and true peak): $style_id" >> ../reports/video-render.log
             ffmpeg -hide_banner -i "$export_mp4" -af ebur128=peak=true -f null - >> ../reports/video-render.log 2>&1 || status=$?
           done
