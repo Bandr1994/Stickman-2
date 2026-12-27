@@ -10,7 +10,12 @@
  };
  function apply(film){
   if(!film||!g.StickmanVisualDirector)return null;
-  const plan=g.StickmanVisualDirector.apply(film);
+  let plan=g.StickmanVisualDirector.apply(film);
+  const requestedStyle=g.StickmanStyleRegistry && g.StickmanStyleRegistry.resolve(film.styleId||g.StickmanStyleRegistry.defaultStyleId);
+  if(requestedStyle && requestedStyle.visualProfileId && g.StickmanVisualDirector.profiles[requestedStyle.visualProfileId]){
+   film.visualStyle=requestedStyle.visualProfileId;
+   plan=g.StickmanVisualDirector.apply(film);
+  }
   if(!g.StickmanStyleRegistry)throw new Error('StickmanStyleRegistry must load before the cinematic pipeline');
   const style=g.StickmanStyleRegistry.applyFilm(film,film.styleId||g.StickmanStyleRegistry.defaultStyleId);
   const d=defaults[plan.id]||defaults.cinematic_historical;

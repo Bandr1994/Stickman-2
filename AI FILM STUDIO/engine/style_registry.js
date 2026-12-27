@@ -62,7 +62,7 @@
       appearance: {
         palette: { skin:'#FFFFFF', cloth:'#F4F4F4', hood:'#D9D9D9', hand:'#FFFFFF', face:'#20242B', leg:'#252525', shoe:'#20242B', finger:'#20242B' },
         line: { width:7, contrast:1.14, accent:'#E34D4D', rim:'#D2E7F5' },
-        finish: { warmth:0.08, vignette:0.18, atmosphericDepth:0 > 0 }
+        finish: { warmth:0.08, vignette:0.18, atmosphericDepth:false }
       },
       rendering: { silhouette:'clean-explainer-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'educational-icons', lighting:'even-clear' }
     },
@@ -73,7 +73,7 @@
       appearance: {
         palette: { skin:'#D9A879', cloth:'#9A603D', hood:'#67402E', hand:'#D9A879', face:'#281B16', leg:'#69452F', shoe:'#281B16', finger:'#281B16' },
         line: { width:7, contrast:1.14, accent:'#E5B95C', rim:'#D2E7F5' },
-        finish: { warmth:0.82, vignette:0.18, atmosphericDepth:0.09 > 0 }
+        finish: { warmth:0.82, vignette:0.18, atmosphericDepth:true }
       },
       rendering: { silhouette:'historical-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'ancient-tools-and-artifacts', lighting:'sunlight-and-torchlight' }
     },
@@ -84,7 +84,7 @@
       appearance: {
         palette: { skin:'#F2E3D0', cloth:'#536B78', hood:'#344B58', hand:'#F2E3D0', face:'#202B32', leg:'#35434B', shoe:'#202B32', finger:'#202B32' },
         line: { width:7, contrast:1.14, accent:'#D45B43', rim:'#D2E7F5' },
-        finish: { warmth:0.18, vignette:0.18, atmosphericDepth:0.025 > 0 }
+        finish: { warmth:0.18, vignette:0.18, atmosphericDepth:true }
       },
       rendering: { silhouette:'technical-demonstrator-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'tools-and-measurements', lighting:'high-readability' }
     },
@@ -95,7 +95,7 @@
       appearance: {
         palette: { skin:'#DDE8ED', cloth:'#39788E', hood:'#214B60', hand:'#DDE8ED', face:'#172D3A', leg:'#294653', shoe:'#172D3A', finger:'#172D3A' },
         line: { width:7, contrast:1.14, accent:'#66B9D8', rim:'#D2E7F5' },
-        finish: { warmth:0.12, vignette:0.18, atmosphericDepth:0.11 > 0 }
+        finish: { warmth:0.12, vignette:0.18, atmosphericDepth:true }
       },
       rendering: { silhouette:'documentary-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'scientific-instruments-and-scale-cues', lighting:'atmospheric-scientific' }
     },
