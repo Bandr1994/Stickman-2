@@ -65,6 +65,17 @@
   }else if(id==='egyptian_worker'){
    x.fillStyle=w.trim;x.fillRect(-98,-82,196,24);x.fillStyle=w.head;x.beginPath();x.moveTo(-92,-82);x.quadraticCurveTo(-110,-142,0,-150);x.quadraticCurveTo(110,-142,92,-82);x.closePath();x.fill();
    x.strokeStyle=w.trim;x.lineWidth=8;x.beginPath();x.moveTo(-90,-75);x.lineTo(-110,-28);x.moveTo(90,-75);x.lineTo(110,-28);x.stroke();
+  }else if(id==='roman_worker'||id==='greek_scholar'){
+   x.fillStyle=w.head;x.beginPath();x.arc(0,-82,88,Math.PI,Math.PI*2);x.lineTo(88,-70);x.lineTo(-88,-70);x.closePath();x.fill();
+   x.strokeStyle=w.trim;x.lineWidth=12;x.beginPath();x.moveTo(-102,-70);x.lineTo(102,-70);x.stroke();
+   if(id==='roman_worker'){x.fillStyle=w.trim;x.beginPath();x.moveTo(-70,-78);x.lineTo(-48,-126);x.lineTo(-22,-82);x.lineTo(0,-138);x.lineTo(22,-82);x.lineTo(48,-126);x.lineTo(70,-78);x.closePath();x.fill()}
+  }else if(id==='medieval_craftsman'){
+   x.fillStyle=w.head;x.beginPath();x.moveTo(-92,-72);x.lineTo(-74,-150);x.quadraticCurveTo(0,-174,74,-150);x.lineTo(92,-72);x.closePath();x.fill();
+   x.fillStyle=w.trim;x.fillRect(-96,-78,192,13);
+  }else if(id==='arabian_traveler'){
+   x.fillStyle=w.cloth;x.beginPath();x.moveTo(-96,-65);x.quadraticCurveTo(-115,-155,0,-160);x.quadraticCurveTo(115,-155,96,-65);x.quadraticCurveTo(0,-28,-96,-65);x.fill();
+   x.strokeStyle=w.trim;x.lineWidth=13;x.beginPath();x.moveTo(-92,-70);x.quadraticCurveTo(0,-35,92,-70);x.stroke();
+   x.fillStyle=w.cloth;x.beginPath();x.moveTo(64,-70);x.quadraticCurveTo(118,-20,90,42);x.lineTo(58,28);x.closePath();x.fill();
   }else{
    x.fillStyle=w.trim;x.fillRect(-92,-88,184,25);x.fillStyle=w.head;x.beginPath();x.ellipse(0,-96,94,30,0,Math.PI,Math.PI*2);x.fill();
   }
@@ -101,5 +112,22 @@
   if(o.grain!==false){x.globalAlpha=.08;x.fillStyle='#F5D9B0';for(let i=0;i<65;i++){const px=(i*197+Math.floor(t*3))%W,py=(i*83)%H;x.fillRect(px,py,2,2)}}
   x.restore();
  }
- g.StickmanHistoricalArt={wardrobes,drawCostume:costume,drawHeadwear:headwear,drawEnvironment,environmentKinds:Object.keys(palettes)};
+ function drawFootwear(x,ch,p,side){
+  const id=p.costume||ch.costume;if(!id||!wardrobes[id])return;
+  const w=wardrobes[id],y=STANDY+6,sgn=side==='l'?-1:1;
+  x.save();x.translate(sgn*48,y);
+  x.fillStyle=w.belt;x.strokeStyle=w.trim;x.lineWidth=4;
+  if(id==='prehistoric_hunter'){
+   x.beginPath();x.moveTo(-25,0);x.lineTo(30,0);x.lineTo(42,22);x.lineTo(-20,22);x.closePath();x.fill();
+   x.strokeStyle=w.trim;x.beginPath();x.moveTo(-12,2);x.lineTo(12,18);x.moveTo(5,2);x.lineTo(27,18);x.stroke();
+  }else if(id==='egyptian_worker'||id==='arabian_traveler'||id==='mesopotamian_scribe'){
+   x.beginPath();x.moveTo(-25,4);x.quadraticCurveTo(-5,-3,23,4);x.lineTo(36,17);x.lineTo(-25,17);x.closePath();x.fill();x.stroke();
+   x.beginPath();x.moveTo(-8,3);x.lineTo(2,16);x.moveTo(8,3);x.lineTo(16,16);x.stroke();
+  }else{
+   x.beginPath();x.roundRect(-25,1,62,22,8);x.fill();x.stroke();
+   x.beginPath();x.moveTo(-14,3);x.lineTo(-4,18);x.moveTo(2,3);x.lineTo(12,18);x.stroke();
+  }
+  x.restore();
+ }
+ g.StickmanHistoricalArt={wardrobes,drawCostume:costume,drawHeadwear:headwear,drawFootwear,drawEnvironment,environmentKinds:Object.keys(palettes)};
 })(window);
