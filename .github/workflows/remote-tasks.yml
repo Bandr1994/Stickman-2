@@ -69,8 +69,8 @@ jobs:
           status=$?
           if [ "$status" -eq 0 ]; then python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1; status=$?; fi
           if [ "$status" -eq 0 ]; then python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ "$status" -eq 0 ]; then python scripts/build.py cinematic_last_train_out/film --out master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
-          if [ "$status" -eq 0 ]; then python scripts/export.py cinematic_last_train_out/film/master.mp4 --profile shorts --out exports/stickman-test-shorts.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
+          if [ "$status" -eq 0 ]; then python scripts/build.py documentary_first_test --out master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
+          if [ "$status" -eq 0 ]; then python scripts/export.py documentary_first_test/master.mp4 --profile shorts --out exports/documentary-first-test.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
           cd ..
           echo "$status" > reports/video-render.status
           exit 0
@@ -104,8 +104,8 @@ jobs:
           name: stickman-test-output
           path: |
             reports/
-            AI FILM STUDIO/exports/stickman-test-shorts.mp4
-            AI FILM STUDIO/cinematic_last_train_out/film/contact_sheet.jpg
+            AI FILM STUDIO/exports/documentary-first-test.mp4
+            AI FILM STUDIO/documentary_first_test/contact_sheet.jpg
           if-no-files-found: warn
           retention-days: 14
       - name: Set final result
