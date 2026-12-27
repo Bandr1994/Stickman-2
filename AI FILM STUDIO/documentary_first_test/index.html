@@ -18,4 +18,9 @@
 <script src="../engine/sets/room.js"></script>
 <script src="../engine/sets/symbolic.js"></script>
 <script src="film.js"></script>
-<script>StickmanCinematicPipeline.apply(FILM);bootFilm();</script>
+<script>
+const requestedStyle = new URLSearchParams(window.location.search).get("style");
+if (requestedStyle) FILM.styleId = requestedStyle;
+StickmanCinematicPipeline.apply(FILM);
+bootFilm();
+</script>
