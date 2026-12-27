@@ -26,7 +26,7 @@ function fxBurst(x,e,u,kind){
  }
  if(['explosion','sparks','dust','impact','debris'].includes(kind)){
   x.save();x.globalCompositeOperation='lighter';
-  for(const p of parts){const tt=Math.max(0,age-.05),life=Math.max(0,1-tt/(e.duration*p.life));if(!life)continue;const d=p.v*tt,px=Math.cos(p.a)*d,py=Math.sin(p.a)*d+tt*tt*(kind==='debris'?170:kind==='sparks'?220:110);x.save();x.translate(px,py);x.rotate(p.spin*tt);x.globalAlpha=life*fade*intensity;
+  for(const p of parts){const tt=Math.max(0,age-.05),life=Math.max(0,1-tt/((e.duration??1)*p.life));if(!life)continue;const d=p.v*tt,px=Math.cos(p.a)*d,py=Math.sin(p.a)*d+tt*tt*(kind==='debris'?170:kind==='sparks'?220:110);x.save();x.translate(px,py);x.rotate(p.spin*tt);x.globalAlpha=life*fade*intensity;
    if(kind==='debris'){x.fillStyle=iColor(p);x.fillRect(-p.size/2,-p.size/2,p.size,p.size)}
    else{x.strokeStyle=kind==='dust'?'#C9BBA8':kind==='impact'?'#F6E5C8':'#FFD47A';x.lineWidth=p.size;x.beginPath();x.moveTo(0,0);x.lineTo(-p.size*2,-p.size*4);x.stroke()}
    x.restore()}
