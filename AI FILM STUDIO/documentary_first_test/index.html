@@ -19,8 +19,20 @@
 <script src="../engine/sets/symbolic.js"></script>
 <script src="film.js"></script>
 <script>
-const requestedStyle = new URLSearchParams(window.location.search).get("style");
+const params = new URLSearchParams(window.location.search);
+const requestedStyle = params.get("style");
 if (requestedStyle) FILM.styleId = requestedStyle;
+const requestedDuration = params.get("duration");
+if (requestedDuration !== null) {
+  const seconds = Number(requestedDuration);
+  if (!Number.isFinite(seconds) || seconds <= 0 || seconds > FILM.dur) {
+    throw new Error("Invalid temporary render duration: " + requestedDuration);
+  }
+  const originalDuration = FILM.dur;
+  FILM.cuts = FILM.cuts.map(frame => Math.round(frame * seconds / originalDuration));
+  FILM.cuts[FILM.cuts.length - 1] = Math.round(seconds * 30);
+  FILM.dur = seconds;
+}
 StickmanCinematicPipeline.apply(FILM);
 bootFilm();
 </script>

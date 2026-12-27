@@ -9,7 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FILM = ROOT / "documentary_first_test"
 BUILD = Path(__file__).with_name("build.py")
 REGISTRY = ROOT / "engine" / "style_registry.js"
-EXPECTED = {"cinematic_historical_stickman", "expressive_comic"}
+EXPECTED = {
+    "cinematic_historical_stickman", "expressive_comic",
+    "educational_explainer", "ancient_civilization",
+    "technical_discovery", "scientific_documentary",
+}
 
 
 def load_style(browser, style_id):
@@ -20,7 +24,7 @@ def load_style(browser, style_id):
             if message.type == "error" else None)
     url = page_url(FILM)
     if style_id:
-        url += "?style=" + style_id
+        url += "?style=" + style_id + "&duration=5"
     page.goto(url, wait_until="load")
     try:
         page.wait_for_function("window.READY === true", timeout=120000)
@@ -111,9 +115,9 @@ def main():
             browser.close()
 
     print("STYLE DEFAULT CONTRACT: PASS")
-    print("REGISTERED STYLE LOADS: PASS (2)")
+    print("REGISTERED STYLE LOADS: PASS (6)")
     print("BUILD / REGISTRY DEFAULT MATCH: PASS")
-    print("MOTION REPORTS AND SEEDED RNG CONSISTENCY: PASS")
+    print("MOTION REPORTS AND SEEDED RNG CONSISTENCY: PASS (6 styles)")
 
 
 if __name__ == "__main__":

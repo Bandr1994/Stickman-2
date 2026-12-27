@@ -55,6 +55,50 @@
         hat: 'outlined-brim-with-accent-band-and-stitch'
       }
     }
+    educational_explainer: {
+      id: 'educational_explainer', name: 'Educational Explainer', characterPresetId: 'cinematic_story',
+      visualProfileId: 'educational_explainer',
+      lightingDefaults: { warmth:0.08, haze:0, dust:0, ambient:0.08, tint:'238,245,255', glow:'255,255,255' },
+      appearance: {
+        palette: { skin:'#FFFFFF', cloth:'#F4F4F4', hood:'#D9D9D9', hand:'#FFFFFF', face:'#20242B', leg:'#252525', shoe:'#20242B', finger:'#20242B' },
+        line: { width:7, contrast:1.14, accent:'#E34D4D', rim:'#D2E7F5' },
+        finish: { warmth:0.08, vignette:0.18, atmosphericDepth:0 > 0 }
+      },
+      rendering: { silhouette:'clean-explainer-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'educational-icons', lighting:'even-clear' }
+    },
+    ancient_civilization: {
+      id: 'ancient_civilization', name: 'Ancient Civilization', characterPresetId: 'cinematic_story',
+      visualProfileId: 'ancient_civilization',
+      lightingDefaults: { warmth:0.82, haze:0.09, dust:0.5, ambient:0.2, tint:'255,188,122', glow:'255,157,79' },
+      appearance: {
+        palette: { skin:'#D9A879', cloth:'#9A603D', hood:'#67402E', hand:'#D9A879', face:'#281B16', leg:'#69452F', shoe:'#281B16', finger:'#281B16' },
+        line: { width:7, contrast:1.14, accent:'#E5B95C', rim:'#D2E7F5' },
+        finish: { warmth:0.82, vignette:0.18, atmosphericDepth:0.09 > 0 }
+      },
+      rendering: { silhouette:'historical-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'ancient-tools-and-artifacts', lighting:'sunlight-and-torchlight' }
+    },
+    technical_discovery: {
+      id: 'technical_discovery', name: 'Technical Discovery', characterPresetId: 'cinematic_story',
+      visualProfileId: 'technical_discovery',
+      lightingDefaults: { warmth:0.18, haze:0.025, dust:0.06, ambient:0.12, tint:'210,231,245', glow:'255,190,115' },
+      appearance: {
+        palette: { skin:'#F2E3D0', cloth:'#536B78', hood:'#344B58', hand:'#F2E3D0', face:'#202B32', leg:'#35434B', shoe:'#202B32', finger:'#202B32' },
+        line: { width:7, contrast:1.14, accent:'#D45B43', rim:'#D2E7F5' },
+        finish: { warmth:0.18, vignette:0.18, atmosphericDepth:0.025 > 0 }
+      },
+      rendering: { silhouette:'technical-demonstrator-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'tools-and-measurements', lighting:'high-readability' }
+    },
+    scientific_documentary: {
+      id: 'scientific_documentary', name: 'Scientific Documentary', characterPresetId: 'cinematic_story',
+      visualProfileId: 'scientific_documentary',
+      lightingDefaults: { warmth:0.12, haze:0.11, dust:0.2, ambient:0.17, tint:'164,210,238', glow:'110,190,255' },
+      appearance: {
+        palette: { skin:'#DDE8ED', cloth:'#39788E', hood:'#214B60', hand:'#DDE8ED', face:'#172D3A', leg:'#294653', shoe:'#172D3A', finger:'#172D3A' },
+        line: { width:7, contrast:1.14, accent:'#66B9D8', rim:'#D2E7F5' },
+        finish: { warmth:0.12, vignette:0.18, atmosphericDepth:0.11 > 0 }
+      },
+      rendering: { silhouette:'documentary-stickman', costumeLayer:'period-costume-overlay', accessoriesLayer:'scientific-instruments-and-scale-cues', lighting:'atmospheric-scientific' }
+    },
   };
 
   function clone(value) {

@@ -12,6 +12,11 @@ on:
         required: true
         type: choice
         options: [inspect, node_tests, python_compile, full_audit, render_video]
+      duration_seconds:
+        description: "Optional temporary render duration in seconds (for example 5); blank keeps the authored duration"
+        required: false
+        type: string
+        default: ""
       style_id:
         description: "Visual style for render_video"
         required: false
@@ -20,6 +25,10 @@ on:
         options:
           - cinematic_historical_stickman
           - expressive_comic
+          - educational_explainer
+          - ancient_civilization
+          - technical_discovery
+          - scientific_documentary
           - all_styles
 permissions:
   contents: read
@@ -118,17 +127,18 @@ jobs:
         if: inputs.task == 'render_video' || github.event_name == 'pull_request'
         env:
           SELECTED_STYLE_ID: ${{ inputs.style_id }}
+          DURATION_SECONDS: ${{ inputs.duration_seconds }}
         run: |
           set +e
           cd "AI FILM STUDIO"
           : > ../reports/video-render.log
           selection="${SELECTED_STYLE_ID:-cinematic_historical_stickman}"
           case "$selection" in
-            cinematic_historical_stickman|expressive_comic)
+            cinematic_historical_stickman|expressive_comic|educational_explainer|ancient_civilization|technical_discovery|scientific_documentary)
               styles=("$selection")
               ;;
             all_styles)
-              styles=(cinematic_historical_stickman expressive_comic)
+              styles=(cinematic_historical_stickman expressive_comic educational_explainer ancient_civilization technical_discovery scientific_documentary)
               ;;
             *)
               echo "Unsupported style_id: $selection" >> ../reports/video-render.log
@@ -152,7 +162,16 @@ jobs:
             render_dir="$(mktemp -d ".style-render-$style_id.XXXXXX")"
             render_dirs+=("$render_dir")
             cp -a documentary_first_test/. "$render_dir/"
-            python scripts/build.py "$render_dir" --out "master-$style_id.mp4" --style "$style_id" >> ../reports/video-render.log 2>&1
+            duration_args=()
+            if [ -n "$DURATION_SECONDS" ]; then
+              if ! [[ "$DURATION_SECONDS" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+                echo "Invalid duration_seconds: $DURATION_SECONDS" >> ../reports/video-render.log
+                status=1
+                continue
+              fi
+              duration_args=(--duration "$DURATION_SECONDS")
+            fi
+            python scripts/build.py "$render_dir" --out "master-$style_id.mp4" --style "$style_id" "${duration_args[@]}" >> ../reports/video-render.log 2>&1
             step_status=$?
             if [ "$step_status" -ne 0 ]; then
               status=$step_status
@@ -200,16 +219,61 @@ jobs:
             echo "A successful render does not by itself certify visual quality or audio synchronization."
           } > reports/report.md
           cat reports/report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload diagnostic report and style-specific exports
+      - name: Upload diagnostic report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stickman-test-output-${{ inputs.style_id || 'default' }}
-          path: |
-            reports/
-            AI FILM STUDIO/exports/documentary-first-test-*.mp4
-            AI FILM STUDIO/documentary_first_test/contact_sheet.jpg
+          name: stickman-diagnostics
+          path: reports/
           if-no-files-found: warn
+          retention-days: 14
+      - name: Upload cinematic_historical_stickman MP4 artifact
+        if: always() && (inputs.style_id == 'cinematic_historical_stickman' || inputs.style_id == 'all_styles' || github.event_name != 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-cinematic_historical_stickman
+          path: AI FILM STUDIO/exports/documentary-first-test-cinematic_historical_stickman.mp4
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload expressive_comic MP4 artifact
+        if: always() && (inputs.style_id == 'expressive_comic' || inputs.style_id == 'all_styles' || github.event_name != 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-expressive_comic
+          path: AI FILM STUDIO/exports/documentary-first-test-expressive_comic.mp4
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload educational_explainer MP4 artifact
+        if: always() && (inputs.style_id == 'educational_explainer' || inputs.style_id == 'all_styles' || github.event_name != 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-educational_explainer
+          path: AI FILM STUDIO/exports/documentary-first-test-educational_explainer.mp4
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload ancient_civilization MP4 artifact
+        if: always() && (inputs.style_id == 'ancient_civilization' || inputs.style_id == 'all_styles' || github.event_name != 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-ancient_civilization
+          path: AI FILM STUDIO/exports/documentary-first-test-ancient_civilization.mp4
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload technical_discovery MP4 artifact
+        if: always() && (inputs.style_id == 'technical_discovery' || inputs.style_id == 'all_styles' || github.event_name != 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-technical_discovery
+          path: AI FILM STUDIO/exports/documentary-first-test-technical_discovery.mp4
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload scientific_documentary MP4 artifact
+        if: always() && (inputs.style_id == 'scientific_documentary' || inputs.style_id == 'all_styles' || github.event_name != 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-scientific_documentary
+          path: AI FILM STUDIO/exports/documentary-first-test-scientific_documentary.mp4
+          if-no-files-found: ignore
           retention-days: 14
       - name: Set final result
         if: always()
