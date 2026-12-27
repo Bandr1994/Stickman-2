@@ -8,7 +8,12 @@
   ancient_builder:{cloth:'#A96B42',trim:'#D7B17A',belt:'#69452F',head:'#76503A',type:'tunic',accessory:'rope'},
   prehistoric_hunter:{cloth:'#806044',trim:'#C19A68',belt:'#4B3528',head:'#5B402D',type:'hide',accessory:'fur'},
   egyptian_worker:{cloth:'#D8C7A0',trim:'#B78A3F',belt:'#8A6335',head:'#5A4030',type:'kilt',accessory:'sash'},
-  scholar:{cloth:'#33495B',trim:'#C7A66A',belt:'#202F3B',head:'#26333E',type:'robe',accessory:'scroll'}
+  scholar:{cloth:'#33495B',trim:'#C7A66A',belt:'#202F3B',head:'#26333E',type:'robe',accessory:'scroll'},
+  roman_worker:{cloth:'#A8A09A',trim:'#A77B48',belt:'#66503B',head:'#6C5548',type:'tunic',accessory:'pouch'},
+  medieval_craftsman:{cloth:'#526B58',trim:'#C69B5D',belt:'#49372B',head:'#3B3028',type:'apron',accessory:'pouch'},
+  arabian_traveler:{cloth:'#D0B98E',trim:'#8B6947',belt:'#6C4B34',head:'#72583F',type:'wrap',accessory:'sash'},
+  greek_scholar:{cloth:'#D8D0B9',trim:'#9A7448',belt:'#70583E',head:'#8A765E',type:'mantle',accessory:'scroll'},
+  indus_trader:{cloth:'#A75E48',trim:'#D6B078',belt:'#684432',head:'#654936',type:'tunic',accessory:'pouch'}
  };
  function costume(x,ch,p){
   const id=p.costume||ch.costume;if(!id||!wardrobes[id])return;
@@ -17,6 +22,16 @@
   if(w.type==='robe'){
    x.fillStyle=w.cloth;x.beginPath();x.moveTo(-TW/2+8,TH-12);x.lineTo(-TW/2+24,72+br);x.lineTo(-TW/2+58,35+br);x.lineTo(TW/2-58,35+br);x.lineTo(TW/2-24,72+br);x.lineTo(TW/2-8,TH-12);x.quadraticCurveTo(0,TH+12,-TW/2+8,TH-12);x.fill();
    x.strokeStyle=w.trim;x.lineWidth=10;x.beginPath();x.moveTo(-TW/2+20,TH-15);x.lineTo(-TW/2+38,90);x.lineTo(0,TH-25);x.lineTo(TW/2-38,90);x.lineTo(TW/2-20,TH-15);x.stroke();
+  }else if(w.type==='apron'){
+   x.fillStyle=w.cloth;x.beginPath();x.moveTo(-TW/2+10,TH-12);x.lineTo(-TW/2+22,76);x.lineTo(TW/2-22,76);x.lineTo(TW/2-10,TH-12);x.closePath();x.fill();
+   x.fillStyle=w.trim;x.fillRect(-TW/2+18,TH-112,TW-36,12);
+   x.strokeStyle='rgba(255,235,200,.42)';x.lineWidth=4;x.beginPath();x.moveTo(-62,100);x.lineTo(-62,TH-24);x.moveTo(62,100);x.lineTo(62,TH-24);x.stroke();
+  }else if(w.type==='wrap'){
+   x.fillStyle=w.cloth;x.beginPath();x.moveTo(-TW/2+8,TH-12);x.lineTo(-TW/2+28,72);x.lineTo(42,38+br);x.lineTo(TW/2-18,TH-12);x.quadraticCurveTo(0,TH+18,-TW/2+8,TH-12);x.fill();
+   x.strokeStyle=w.trim;x.lineWidth=13;x.beginPath();x.moveTo(-TW/2+18,TH-20);x.lineTo(42,38+br);x.lineTo(TW/2-20,TH-20);x.stroke();
+  }else if(w.type==='mantle'){
+   x.fillStyle=w.cloth;x.beginPath();x.moveTo(-TW/2+8,TH-12);x.lineTo(-TW/2+24,78);x.quadraticCurveTo(-40,26,0,52);x.quadraticCurveTo(42,26,TW/2-24,78);x.lineTo(TW/2-8,TH-12);x.quadraticCurveTo(0,TH+16,-TW/2+8,TH-12);x.fill();
+   x.strokeStyle=w.trim;x.lineWidth=11;x.beginPath();x.moveTo(-TW/2+18,TH-18);x.lineTo(-TW/2+35,92);x.lineTo(0,TH-30);x.lineTo(TW/2-35,92);x.lineTo(TW/2-18,TH-18);x.stroke();
   }else if(w.type==='kilt'){
    x.fillStyle=w.cloth;x.beginPath();x.moveTo(-82,TH-18);x.lineTo(82,TH-18);x.lineTo(106,TH+180);x.lineTo(-104,TH+180);x.closePath();x.fill();
    x.strokeStyle=w.trim;x.lineWidth=9;x.beginPath();x.moveTo(-82,TH+5);x.lineTo(82,TH+5);x.stroke();
@@ -28,6 +43,13 @@
   }
   x.fillStyle=w.belt;x.fillRect(-TW/2+8,TH-45,TW-16,19);
   x.fillStyle=w.trim;x.fillRect(-15,TH-49,30,27);
+  // Tailored garment details: collar, sleeve edging, seams and a small utility pouch.
+  x.strokeStyle=w.trim;x.lineWidth=7;x.lineCap='round';
+  x.beginPath();x.moveTo(-34,42+br);x.lineTo(0,72+br);x.lineTo(34,42+br);x.stroke();
+  x.lineWidth=5;x.beginPath();x.moveTo(-TW/2+16,82);x.lineTo(-TW/2+35,96);x.moveTo(TW/2-16,82);x.lineTo(TW/2-35,96);x.stroke();
+  x.strokeStyle='rgba(45,29,20,.28)';x.lineWidth=3;x.beginPath();x.moveTo(-TW/2+34,112);x.lineTo(-TW/2+34,TH-62);x.moveTo(TW/2-34,112);x.lineTo(TW/2-34,TH-62);x.stroke();
+  if(w.accessory==='pouch'){x.fillStyle=w.belt;x.beginPath();x.roundRect(TW/2-42,TH-82,48,58,8);x.fill();x.strokeStyle=w.trim;x.lineWidth=4;x.strokeRect(TW/2-42,TH-82,48,58)}
+  if(w.accessory==='scroll'){x.fillStyle='#D8C49A';x.beginPath();x.roundRect(-TW/2+16,TH-105,28,88,8);x.fill();x.strokeStyle=w.belt;x.lineWidth=4;x.strokeRect(-TW/2+16,TH-105,28,88)}
   if(w.accessory==='sash'){x.strokeStyle=w.trim;x.lineWidth=24;x.beginPath();x.moveTo(-65,80);x.lineTo(55,TH+110);x.stroke()}
   if(w.accessory==='tablet'){x.fillStyle='#B77D4C';x.fillRect(48,TH-5,35,65);x.strokeStyle='#E7C98A';x.lineWidth=3;for(let i=0;i<3;i++){x.beginPath();x.moveTo(54,TH+12+i*14);x.lineTo(76,TH+12+i*14);x.stroke()}}
   x.restore();
@@ -40,6 +62,9 @@
    x.strokeStyle=w.trim;x.lineWidth=9;x.beginPath();x.moveTo(-86,-62);x.quadraticCurveTo(0,-35,86,-62);x.stroke();
   }else if(id==='prehistoric_hunter'){
    x.fillStyle=w.head;x.beginPath();x.ellipse(0,-66,108,34,0,Math.PI,Math.PI*2);x.lineTo(95,-45);x.quadraticCurveTo(0,-18,-95,-45);x.closePath();x.fill();
+  }else if(id==='egyptian_worker'){
+   x.fillStyle=w.trim;x.fillRect(-98,-82,196,24);x.fillStyle=w.head;x.beginPath();x.moveTo(-92,-82);x.quadraticCurveTo(-110,-142,0,-150);x.quadraticCurveTo(110,-142,92,-82);x.closePath();x.fill();
+   x.strokeStyle=w.trim;x.lineWidth=8;x.beginPath();x.moveTo(-90,-75);x.lineTo(-110,-28);x.moveTo(90,-75);x.lineTo(110,-28);x.stroke();
   }else{
    x.fillStyle=w.trim;x.fillRect(-92,-88,184,25);x.fillStyle=w.head;x.beginPath();x.ellipse(0,-96,94,30,0,Math.PI,Math.PI*2);x.fill();
   }
