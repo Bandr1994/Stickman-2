@@ -6,7 +6,7 @@ on:
         description: "Choose a task"
         required: true
         type: choice
-        options: [inspect, node_tests, python_compile, full_audit, render_video]
+        options: [inspect, node_tests, python_compile, rigby_runtime_tests, full_audit, render_video]
 permissions:
   contents: read
 jobs:
@@ -43,6 +43,14 @@ jobs:
             status=$?
           fi
           echo "$status" > reports/node-tests.status
+          exit 0
+      - name: Rigby2D runtime tests
+        if: inputs.task == 'rigby_runtime_tests' || inputs.task == 'full_audit'
+        run: |
+          set +e
+          node --test "AI FILM STUDIO/engine/vendor/rigby2d/test/rigby-runtime.test.mjs" > reports/rigby-runtime-tests.log 2>&1
+          status=$?
+          echo "$status" > reports/rigby-runtime-tests.status
           exit 0
       - name: Python compile check
         if: inputs.task == 'python_compile' || inputs.task == 'full_audit'
