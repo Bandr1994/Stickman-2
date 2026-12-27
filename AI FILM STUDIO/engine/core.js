@@ -38,7 +38,19 @@ function finish(x,t,warm=0){const g=x.createRadialGradient(W/2,H/2,H*.45,W/2,H/2
  x.save();x.globalCompositeOperation='soft-light';x.globalAlpha=.5;x.fillStyle=`rgb(255,${180+warm*30},${150+warm*10})`;x.fillRect(0,0,W,H);x.restore();
  x.save();x.globalAlpha=.05;x.globalCompositeOperation='overlay';const fi=Math.floor(t*FPS);x.translate(-((fi*97)%256),-((fi*57)%256));x.fillStyle=x.createPattern(grainTile,'repeat');x.fillRect(0,0,W+256,H+256);x.restore()}
 function fadeTo(x,a){if(a>0){x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgba(10,5,18,${a})`;x.fillRect(0,0,W,H)}}
-// ---- timeline + reports -----
+
+ // ===== CINEMATIC LIGHTING & SHADOW SYSTEM =====
+function lightingPass(x,t,o={}){
+ const ambient=clamp(o.ambient??0,0,1),tint=o.tint??'255,224,190';
+ if(ambient>0){x.save();x.globalCompositeOperation='soft-light';x.fillStyle='rgba('+tint+','+(ambient*.24)+')';x.fillRect(0,0,W,H);x.restore()}
+ if(o.glow){for(const g of o.glow){const px=g.x??W*.5,py=g.y??H*.35,r=g.radius??320,a=clamp(g.alpha??.12,0,.55),c=g.color??'255,196,132';const grad=x.createRadialGradient(px,py,1,px,py,r);grad.addColorStop(0,'rgba('+c+','+a+')');grad.addColorStop(1,'rgba('+c+',0)');x.save();x.globalCompositeOperation='screen';x.fillStyle=grad;x.fillRect(px-r,py-r,r*2,r*2);x.restore()}}
+ if(o.beam){for(const b of o.beam){const px=b.x??W*.7,py=b.y??0,w=b.width??180,h=b.height??H,a=clamp(b.alpha??.06,0,.2),c=b.color??'255,224,180';x.save();x.globalCompositeOperation='screen';x.globalAlpha=a;const grad=x.createLinearGradient(px,py,px+w,py+h);grad.addColorStop(0,'rgba('+c+',.45)');grad.addColorStop(1,'rgba('+c+',0)');x.fillStyle=grad;x.beginPath();x.moveTo(px-20,py);x.lineTo(px+w,py+h);x.lineTo(px+w+100,py+h);x.lineTo(px+45,py);x.closePath();x.fill();x.restore()}}
+ if(o.vignette!==false){const v=clamp(o.vignette??.22,0,.65),g=x.createRadialGradient(W/2,H/2,H*.38,W/2,H/2,H*.85);g.addColorStop(0,'rgba(5,5,12,0)');g.addColorStop(1,'rgba(5,5,12,'+v+')');x.save();x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()}
+}
+// Soft elliptical ground shadow under a character or prop, drawn in world coordinates.
+function drawGroundShadow(x,cx,floorY,scale=1,o={}){const rx=(o.width??118)*scale,ry=(o.depth??19)*scale,dx=(o.offsetX??10)*scale,dy=(o.offsetY??3)*scale;x.save();x.globalCompositeOperation='multiply';x.globalAlpha=clamp(o.alpha??.24,0,.65);x.filter='blur('+(o.blur??9)*scale+'px';x.fillStyle=o.color??'#171322';x.beginPath();x.ellipse(cx+dx,floorY+dy,rx,ry,o.angle??0,0,Math.PI*2);x.fill();x.restore()}
+function drawCastShadow(x,x1,y1,x2,y2,width=18,o={}){x.save();x.globalCompositeOperation='multiply';x.globalAlpha=clamp(o.alpha??.2,0,.6);x.strokeStyle=o.color??'#171322';x.lineWidth=width;x.lineCap='round';x.filter='blur('+(o.blur??5)+'px';x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
+\n// ---- timeline + reports -----
 const EVENTS=[];const say=(t,k,o={})=>EVENTS.push(Object.assign({t,k},o));
 let REPORT=null; // filled per frame for audit.py
 function report(id,p,extra={}){if(!REPORT)return;REPORT.people[id]=Object.assign({x:p.x,y:p.y,s:p.s,face:p.face||1,walk:!!p.walk,settle:!!p.settle,hand:p._h,over:p._over,elbow:p._e,tuck:p.tuck||{},world:p._w||null},extra)}
@@ -74,7 +86,7 @@ function cameraMotion(base,t,opts={}){
 function shotAt(f){const c=FILM.cuts;let s=0;for(let i=0;i<c.length-1;i++)if(f>=c[i])s=i;return s}
 window.renderAt=function(t){const dur=FILM.dur;t=clamp(t,0,dur-1/60);const f=Math.round(t*FPS),s=shotAt(f),c=FILM.cuts,u=(f-c[s])/(c[s+1]-c[s]);
  REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const baseCam=FILM.cam(s,u,t),cam=cameraMotion(baseCam,t,FILM.camera?FILM.camera(s,u,t):{});FILM.draw(t,cam,s,u);
- if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});
+ if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});\n if(typeof lightingPass==='function')lightingPass(ctx,t,FILM.lighting?FILM.lighting(t):{});
  finish(ctx,t,FILM.warm?FILM.warm(t):0);const fi=FILM.fadeIn??.5,fo=FILM.fadeOut??.6;fadeTo(ctx,Math.max(fi>0?1-seg(t,0,fi):0,fo>0?seg(t,dur-fo,dur-.03):0));
  return REPORT};
 window.bootFilm=()=>{window.CUTF=FILM.cuts;window.DUR=FILM.dur;window.EVENTS=EVENTS;window.PLANTS=FILM.plants?FILM.plants():{};window.READY=true};
