@@ -12,7 +12,7 @@ const UA=102,FA=98,HR=96,TH=235,THIGH=130,SHIN=130,STANDY=TH+250,TW=215;
    hands{l,r}(rig units) showH{l,r} tuck{l,r} walk feet{l,r} noLegs noFace bend(hip lean radians)
    accessories: hat glasses glassY glassR  coat flutter: flut time
    Idle arms end with no hand, on purpose. Show a hand only when it is doing something. */
-function drawPerson(x,ch,p){x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);const br=Math.sin(p.breath||0)*3,face=p.face||1;
+function drawPerson(x,ch,p){if(window.StickmanStyles&&(p.style||(typeof FILM!=='undefined'&&FILM.characterStyle)))ch=window.StickmanStyles.apply(ch,p.style||(FILM&&FILM.characterStyle));x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);const br=Math.sin(p.breath||0)*3,face=p.face||1;
  const ft=p.feet||{l:[-48,STANDY],r:[48,STANDY]};
  if(!p.noLegs)for(const k of (face<0?['r','l']:['l','r'])){const hip=[k=='l'?-46:46,TH-14],f=ft[k],r=ik(hip,f,THIGH,SHIN,face<0?1:-1);limb(x,hip,r.e,62,50,ch.leg);limb(x,r.e,r.h,50,38,ch.leg);
   x.fillStyle=ch.shoe;x.beginPath();x.roundRect(r.h[0]-(face<0?58:20),r.h[1]+6,78,28,13);x.fill()}
