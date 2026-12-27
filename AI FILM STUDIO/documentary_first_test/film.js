@@ -2,15 +2,28 @@
 const BUILDER=Object.assign({},HERO,{costume:'ancient_builder'});
 const smooth=t=>ease(clamp(t));
 function builderPose(t){
- const dig=smooth(seg(t,2.8,3.5))*(1-smooth(seg(t,6.45,6.9)));
+ // Fast, readable digging cadence: a quick lift, forceful drive, brief recovery.
+ const active=smooth(seg(t,2.65,2.95))*(1-smooth(seg(t,6.75,7.05)));
+ const phase=(t-2.65)*Math.PI*2*1.7;
+ const drive=(Math.sin(phase)+1)*.5;
+ const recoil=Math.sin(phase+Math.PI*.5);
  const reveal=smooth(seg(t,7.0,8.0));
+ const effort=active*(.5+.5*drive);
  return {
-  x:850,y:432,s:.9,face:1,breath:t*2.1,time:t,
-  costume:'ancient_builder',bend:lerp(0,.16,dig),
+  x:850+active*Math.sin(phase)*3.5,
+  y:432+active*(1-drive)*3.2,
+  s:.9,face:1,breath:t*3.8,time:t,
+  costume:'ancient_builder',
+  bend:active*(.10+.055*recoil),
   look:lerp(.25,.75,reveal),lookY:lerp(.1,.55,reveal),
   brow:lerp(.05,.65,reveal),mouth:lerp(.05,.5,reveal),open:reveal*.18,
-  tilt:lerp(0,-.08,reveal),blink:blinkAt(t,[1.2,4.8,8.8]),
-  hands:{l:[20,195+dig*18],r:[105,180+dig*38]},
+  tilt:lerp(active*.018*recoil,-.08,reveal),
+  blink:blinkAt(t,[1.2,4.8,8.8]),
+  // Both hands stay comfortably inside the two-bone rig reach.
+  hands:{
+   l:[-25+active*8*recoil,150+active*(drive*13-5)],
+   r:[75-active*7*recoil,148+active*(drive*16-6)]
+  },
   showH:{l:true,r:true},tuck:{l:false,r:false}
  };
 }
@@ -39,9 +52,19 @@ function drawWell(x,t){
  x.restore();
 }
 function shovel(x,t){
- const d=smooth(seg(t,2.8,3.5))*(1-smooth(seg(t,6.45,6.9)));
- x.save();x.translate(0,Math.sin(t*5)*3*d);x.strokeStyle='#704A2F';x.lineWidth=17;x.lineCap='round';x.beginPath();x.moveTo(940,600);x.lineTo(1032,830);x.stroke();
- x.fillStyle='#9AA3A4';x.strokeStyle='#4C5558';x.lineWidth=5;x.beginPath();x.moveTo(1002,816);x.lineTo(1061,820);x.lineTo(1044,878);x.quadraticCurveTo(1022,892,1007,866);x.closePath();x.fill();x.stroke();
+ const active=smooth(seg(t,2.65,2.95))*(1-smooth(seg(t,6.75,7.05)));
+ const phase=(t-2.65)*Math.PI*2*1.7;
+ const drive=Math.sin(phase);
+ x.save();
+ // A larger, quicker digging stroke instead of the barely visible idle wobble.
+ x.translate(940,600);
+ x.rotate(active*(.075+.105*drive));
+ x.translate(-940,-600);
+ x.strokeStyle='#704A2F';x.lineWidth=17;x.lineCap='round';
+ x.beginPath();x.moveTo(940,600);x.lineTo(1032,830);x.stroke();
+ x.fillStyle='#9AA3A4';x.strokeStyle='#4C5558';x.lineWidth=5;
+ x.beginPath();x.moveTo(1002,816);x.lineTo(1061,820);x.lineTo(1044,878);
+ x.quadraticCurveTo(1022,892,1007,866);x.closePath();x.fill();x.stroke();
  x.restore();
 }
 FILM={
