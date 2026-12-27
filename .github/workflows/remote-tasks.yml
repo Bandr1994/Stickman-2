@@ -1,5 +1,7 @@
 name: Stickman Remote Tasks
 on:
+  push:
+    branches: [feature/style-registry-phase-5]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -21,7 +23,7 @@ jobs:
       - name: Prepare reports
         run: mkdir -p reports
       - name: Install FFmpeg and verify ffmpeg/ffprobe
-        if: inputs.task == 'render_video' || github.event_name == 'pull_request'
+        if: inputs.task == 'render_video' || github.event_name == 'pull_request' || github.event_name == 'push'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -41,7 +43,7 @@ jobs:
           } > reports/inspect.log 2>&1
           echo $? > reports/inspect.status
       - name: Run MCP Bridge tests
-        if: inputs.task == 'node_tests' || inputs.task == 'full_audit' || github.event_name == 'pull_request'
+        if: inputs.task == 'node_tests' || inputs.task == 'full_audit' || github.event_name == 'pull_request' || github.event_name == 'push'
         run: |
           set +e
           if [ ! -f mcp-bridge/package.json ]; then
@@ -54,7 +56,7 @@ jobs:
           echo "$status" > reports/node-tests.status
           exit 0
       - name: Python compile check
-        if: inputs.task == 'python_compile' || inputs.task == 'full_audit' || github.event_name == 'pull_request'
+        if: inputs.task == 'python_compile' || inputs.task == 'full_audit' || github.event_name == 'pull_request' || github.event_name == 'push'
         run: |
           set +e
           : > reports/python.log
@@ -78,10 +80,8 @@ jobs:
           status=$?
           if [ "$status" -eq 0 ]; then python -m pip install -r requirements.txt >> ../reports/video-render.log 2>&1; status=$?; fi
           if [ "$status" -eq 0 ]; then python -m playwright install --with-deps chromium >> ../reports/video-render.log 2>&1; status=$?; fi
+          if [ "$status" -eq 0 ]; then python scripts/test_style_registry.py >> ../reports/video-render.log 2>&1; status=$?; fi
           if [ "$status" -eq 0 ]; then python scripts/build.py documentary_first_test --out master.mp4 >> ../reports/video-render.log 2>&1; status=$?; fi
-          # build.py writes master.mp4 before audit.py exits non-zero for the
-          # known still-window findings. Export and measure audio regardless,
-          # while preserving the original build/audit failure status.
           if [ -f documentary_first_test/master.mp4 ]; then
             python scripts/export.py documentary_first_test/master.mp4 --profile shorts --out exports/documentary-first-test.mp4 >> ../reports/video-render.log 2>&1
             export_status=$?
