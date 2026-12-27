@@ -61,13 +61,14 @@ if voice:
 
 mix.write("audio.wav")
 
-# Loudness-normalize the actual generated mix and constrain true peak with
-# headroom for the subsequent AAC encode.
+# Loudness-normalize the actual generated mix with conservative true-peak
+# headroom for AAC encoder overshoot. The prior MP4 measurement showed up to
+# 1.8 dB of post-encode peak increase, so target -3.5 dBTP before AAC.
 normalized = Path("audio.normalized.wav")
 result = subprocess.run(
     [
         ffmpeg(), "-y", "-hide_banner", "-i", "audio.wav",
-        "-af", "loudnorm=I=-17:TP=-1.5:LRA=11:print_format=summary",
+        "-af", "loudnorm=I=-17:TP=-3.5:LRA=11:print_format=summary",
         "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(normalized)
     ],
     check=True, capture_output=True, text=True
