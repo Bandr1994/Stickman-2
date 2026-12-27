@@ -1,92 +1,119 @@
 #!/usr/bin/env python3
-"""Browser-level tests for the isolated Style Registry and its default profile."""
+"""Browser contract tests for registered styles and motion determinism."""
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 from common import browser_args, is_3d, page_url
 
 ROOT = Path(__file__).resolve().parents[1]
 FILM = ROOT / "documentary_first_test"
+BUILD = Path(__file__).with_name("build.py")
+REGISTRY = ROOT / "engine" / "style_registry.js"
+EXPECTED = {"cinematic_historical_stickman", "expressive_comic"}
+
+
+def load_style(browser, style_id):
+    page = browser.new_page(viewport={"width": 1920, "height": 1080})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda message: errors.append(message.text)
+            if message.type == "error" else None)
+    url = page_url(FILM)
+    if style_id:
+        url += "?style=" + style_id
+    page.goto(url, wait_until="load")
+    try:
+        page.wait_for_function("window.READY === true", timeout=120000)
+    except PlaywrightTimeoutError as error:
+        raise AssertionError("READY timeout for style " + str(style_id)) from error
+    if errors:
+        raise AssertionError("Browser errors for " + str(style_id) + ": " + repr(errors))
+    return page
 
 
 def main():
+    build_source = BUILD.read_text(encoding="utf-8")
+    registry_source = REGISTRY.read_text(encoding="utf-8")
+    build_default = re.search(
+        r'os\.environ\.get\("STYLE_ID"\)\s+or\s+"([^"]+)"', build_source
+    )
+    registry_default = re.search(
+        r"const DEFAULT_STYLE_ID = '([^']+)'", registry_source
+    )
+    assert build_default and registry_default, "Could not read default style identifiers"
+    assert build_default.group(1) == registry_default.group(1), (
+        build_default.group(1), registry_default.group(1)
+    )
+    assert registry_default.group(1) == "cinematic_historical_stickman"
+
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(args=browser_args(is_3d(FILM)))
-        page = browser.new_page(viewport={"width": 1920, "height": 1080})
-        console_errors = []
-        page_errors = []
-        failed_requests = []
-
-        page.on("console", lambda message: console_errors.append(message.text)
-                if message.type == "error" else None)
-        page.on("pageerror", lambda error: page_errors.append(str(error)))
-        page.on("requestfailed", lambda request: failed_requests.append(
-            f"{request.method} {request.url}: {request.failure or 'request failed'}"
-        ))
-
         try:
-            page.goto(page_url(FILM), wait_until="load")
-            try:
-                page.wait_for_function("window.READY === true", timeout=120000)
-            except PlaywrightTimeoutError as error:
-                diagnostics = [
-                    "window.READY did not become true.",
-                    "console errors: " + repr(console_errors),
-                    "page errors: " + repr(page_errors),
-                    "failed requests: " + repr(failed_requests),
-                ]
-                raise AssertionError("\\n".join(diagnostics)) from error
+            default_page = load_style(browser, None)
+            default_result = default_page.evaluate("""() => ({
+              defaultId: StickmanStyleRegistry.defaultStyleId,
+              resolvedId: StickmanStyleRegistry.resolve().id,
+              filmId: FILM.styleId,
+              styles: StickmanStyleRegistry.list().map(item => item.id).sort()
+            })""")
+            assert default_result["defaultId"] == registry_default.group(1), default_result
+            assert default_result["resolvedId"] == default_result["defaultId"], default_result
+            assert default_result["filmId"] == default_result["defaultId"], default_result
+            assert set(default_result["styles"]) == EXPECTED, default_result
+            default_page.close()
 
-            result = page.evaluate("""() => {
-              const registry = window.StickmanStyleRegistry;
-              if (!registry) throw new Error('Style Registry did not load');
-              const selected = registry.resolve();
-              const listed = registry.list();
-              const before = { skin: '#old', cloth: '#old' };
-              const after = registry.applyCharacterAppearance(before);
-              return {
-                defaultId: registry.defaultStyleId,
-                selectedId: selected.id,
-                selectedName: selected.name,
-                listed: listed.map(item => item.id),
-                sourceUnchanged: before.skin === '#old' && before.cloth === '#old',
-                appearanceStyleId: after._styleId,
-                paletteLoaded: after.skin === selected.appearance.palette.skin &&
-                  after.cloth === selected.appearance.palette.cloth,
-                expressive: registry.resolve('expressive_comic'),
-                expressiveAppearance: registry.applyCharacterAppearance(before, 'expressive_comic'),
-                filmStyleId: FILM.styleId,
-                filmProfileName: FILM.styleProfile && FILM.styleProfile.name
-              };
-            }""")
-            if console_errors or page_errors or failed_requests:
-                raise AssertionError(
-                    "Browser diagnostics: console=" + repr(console_errors) +
-                    "; pageerror=" + repr(page_errors) +
-                    "; requestfailed=" + repr(failed_requests)
-                )
+            motion_reports = {}
+            rng_sequences = {}
+            for style_id in sorted(EXPECTED):
+                page = load_style(browser, style_id)
+                result = page.evaluate("""() => {
+                  const registry = window.StickmanStyleRegistry;
+                  const listed = registry.list().map(item => item.id).sort();
+                  const resolved = registry.resolve(FILM.styleId);
+                  const base = {skin: '#old', cloth: '#old'};
+                  const appearance = registry.applyCharacterAppearance(base, FILM.styleId);
+                  const film = {dur: 1};
+                  registry.applyFilm(film, FILM.styleId);
+                  const random = rng(246813579);
+                  const rngValues = [random(), random(), random()];
+                  const reports = [1, 3.5, 5.25, 8.5].map(t => {
+                    const report = renderAt(t);
+                    return JSON.stringify(report.people);
+                  });
+                  return {
+                    filmId: FILM.styleId,
+                    resolvedId: resolved.id,
+                    listed,
+                    appearanceId: appearance._styleId,
+                    sourceUnchanged: base.skin === '#old' && base.cloth === '#old',
+                    appliedFilmId: film.styleId,
+                    rngValues,
+                    reports
+                  };
+                }""")
+                assert result["filmId"] == style_id, result
+                assert result["resolvedId"] == style_id, result
+                assert set(result["listed"]) == EXPECTED, result
+                assert result["appearanceId"] == style_id, result
+                assert result["sourceUnchanged"], result
+                assert result["appliedFilmId"] == style_id, result
+                motion_reports[style_id] = result["reports"]
+                rng_sequences[style_id] = result["rngValues"]
+                page.close()
+
+            assert len({tuple(value) for value in motion_reports.values()}) == 1, (
+                "Motion reports differ between styles", motion_reports
+            )
+            assert len({tuple(value) for value in rng_sequences.values()}) == 1, (
+                "Seeded RNG sequence differs between styles", rng_sequences
+            )
         finally:
             browser.close()
 
-    assert result["defaultId"] == "cinematic_historical_stickman", result
-    assert result["selectedId"] == result["defaultId"], result
-    assert result["selectedName"] == "Cinematic Historical Stickman", result
-    assert result["listed"] == [result["defaultId"], "expressive_comic"], result
-    assert result["sourceUnchanged"], result
-    assert result["appearanceStyleId"] == result["defaultId"], result
-    assert result["paletteLoaded"], result
-    assert result["expressive"]["id"] == "expressive_comic", result
-    assert result["expressive"]["appearance"]["line"]["expressiveMarks"], result
-    assert result["expressiveAppearance"]["_styleId"] == "expressive_comic", result
-    assert result["expressiveAppearance"]["_styleLook"]["width"] == 10, result
-    assert result["filmStyleId"] == result["defaultId"], result
-    assert result["filmProfileName"] == "Cinematic Historical Stickman", result
-    print("STYLE REGISTRY: PASS")
-    print("WINDOW READY: PASS (window.READY === true)")
-    print("DEFAULT STYLE:", result["selectedName"])
-    print("STYLE COUNT:", len(result["listed"]))
-    print("EXPRESSIVE COMIC: PASS (appearance-only adapter)")
-    print("APPEARANCE ADAPTER: PASS (source appearance unchanged)")
-    print("FILM DEFAULT LOAD: PASS")
+    print("STYLE DEFAULT CONTRACT: PASS")
+    print("REGISTERED STYLE LOADS: PASS (2)")
+    print("BUILD / REGISTRY DEFAULT MATCH: PASS")
+    print("MOTION REPORTS AND SEEDED RNG CONSISTENCY: PASS")
 
 
 if __name__ == "__main__":

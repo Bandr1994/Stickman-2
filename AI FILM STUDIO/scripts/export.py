@@ -27,6 +27,8 @@ def main():
     cmd += ["-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", str(args.crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(args.out)]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(cmd, check=True)
+    verifier = Path(__file__).resolve().with_name("verify_mp4.py")
+    subprocess.run([sys.executable, str(verifier), str(args.out)], check=True)
     print(f"Exported {args.profile} ({w}x{h}): {args.out.resolve()}")
 
 if __name__ == "__main__": main()
