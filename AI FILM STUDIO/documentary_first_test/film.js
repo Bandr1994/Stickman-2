@@ -80,7 +80,17 @@ FILM={
    {x:980,y:545,z:1.16,roll:0},
    {x:960,y:535,z:1.10,roll:0}
   ];
-  return Object.assign({},shots[s]||shots[0]);
+  // Deterministic, restrained documentary camera float keeps the quiet
+  // establishing/reveal beats visually alive without moving the actor rig.
+  const driftX=Math.sin(t*2.15)*7.5;
+  const driftY=Math.sin(t*1.55+0.8)*3.5;
+  const breathing=1+Math.sin(t*1.25+0.35)*0.002;
+  const shot=shots[s]||shots[0];
+  return Object.assign({},shot,{
+   x:shot.x+driftX,
+   y:shot.y+driftY,
+   z:shot.z*breathing
+  });
  },
  camera(s,u,t){
   if(s===0)return {mode:'push',progress:u,amount:.035,shake:0};
