@@ -5,6 +5,7 @@
 <canvas id="c" width="1920" height="1080"></canvas>
 <script src="../engine/core.js"></script>
 <script src="../engine/chars.js"></script>
+<script src="../engine/flork_alt.js"></script>
 <script src="../engine/historical_art.js"></script>
 <script src="../engine/styles.js"></script>
 <script src="../engine/visual_director.js"></script>
@@ -22,6 +23,9 @@
 const params = new URLSearchParams(window.location.search);
 const requestedStyle = params.get("style");
 if (requestedStyle) FILM.styleId = requestedStyle;
+const requestedLayer = params.get("character_layer");
+if (requestedLayer && requestedLayer !== "flork_alt") throw new Error("Unknown character layer: " + requestedLayer);
+if (requestedLayer) FILM.characterRenderLayer = requestedLayer;
 const requestedDuration = params.get("duration");
 if (requestedDuration !== null) {
   const seconds = Number(requestedDuration);

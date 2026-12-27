@@ -10,19 +10,21 @@ from common import FRAME_JS, browser_args, ffmpeg, is_3d, page_url
 SCRIPTS = Path(__file__).resolve().parent
 
 
-def style_page_url(folder, style_id, duration=None):
+def style_page_url(folder, style_id, duration=None, character_layer=None):
     url = page_url(folder) + "?style=" + quote(style_id, safe="")
     if duration is not None:
         url += "&duration=" + quote(str(duration), safe="")
+    if character_layer:
+        url += "&character_layer=" + quote(character_layer, safe="")
     return url
 
 
-def info(folder, style_id, duration=None):
+def info(folder, style_id, duration=None, character_layer=None):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(args=browser_args(is_3d(folder))); g = b.new_page()
         errs = []; g.on("pageerror", lambda e: errs.append(str(e)))
-        g.goto(style_page_url(folder, style_id, duration))
+        g.goto(style_page_url(folder, style_id, duration, character_layer))
         try:
             g.wait_for_function("window.READY", timeout=120000)
         except Exception:
@@ -32,12 +34,12 @@ def info(folder, style_id, duration=None):
 
 
 def worker(a):
-    folder, shots, cuts, tmp, style_id, duration = a
+    folder, shots, cuts, tmp, style_id, duration, character_layer = a
     from playwright.sync_api import sync_playwright
     os.chdir(folder)
     with sync_playwright() as p:
         b = p.chromium.launch(args=browser_args(is_3d("."))); g = b.new_page(viewport={"width": 1920, "height": 1080})
-        g.goto(style_page_url(".", style_id, duration)); g.wait_for_function("window.READY", timeout=120000)
+        g.goto(style_page_url(".", style_id, duration, character_layer)); g.wait_for_function("window.READY", timeout=120000)
         for sh in shots:
             t_ = Path(tmp) / f"tmp_{sh:03d}.mp4"
             ff = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-g", "30", str(t_)], stdin=subprocess.PIPE)
@@ -55,6 +57,7 @@ def main():
     a.add_argument("--audio-only", action="store_true"); a.add_argument("--jobs", type=int, default=0); a.add_argument("--crf", type=int, default=25)
     a.add_argument("--style", default=None, help="registered visual style id (overrides STYLE_ID)")
     a.add_argument("--duration", type=float, default=None, help="temporary render duration in seconds; omitted keeps the authored duration")
+    a.add_argument("--character-layer", choices=["flork_alt"], default=None, help="optional alternative character drawing layer")
     o = a.parse_args()
     if o.duration is not None and o.duration <= 0:
         a.error("--duration must be greater than zero")
@@ -65,7 +68,7 @@ def main():
         a.error(f"film folder is missing index.html: {folder}")
     if not (folder / "audio_mix.py").is_file():
         a.error(f"film folder is missing audio_mix.py: {folder}")
-    d = info(folder, style_id, o.duration); json.dump(d, open(folder / "film.json", "w")); cuts = d["cuts"]; n = len(cuts) - 1
+    d = info(folder, style_id, o.duration, o.character_layer); json.dump(d, open(folder / "film.json", "w")); cuts = d["cuts"]; n = len(cuts) - 1
     env = dict(os.environ, STICKMAN_SCRIPTS=str(SCRIPTS), STICKMAN_ROOT=str(SCRIPTS.parent))
     subprocess.run([sys.executable, "audio_mix.py"], cwd=folder, env=env, check=True)
     if not o.audio_only:
@@ -79,7 +82,7 @@ def main():
             k = load.index(min(load)); buckets[k].append(s); load[k] += cuts[s + 1] - cuts[s]
         if todo:
             with mp.get_context("spawn").Pool(jobs) as pool:
-                pool.map(worker, [(str(folder), sorted(b), cuts, str(parts), style_id, o.duration) for b in buckets if b])
+                pool.map(worker, [(str(folder), sorted(b), cuts, str(parts), style_id, o.duration, o.character_layer) for b in buckets if b])
     missing = [s for s in range(n) if not (parts / f"shot_{s:03d}.mp4").exists()]
     if missing:
         sys.exit(f"shots not rendered: {missing}. Run the same command again to resume.")

@@ -67,6 +67,26 @@ def main():
             assert default_result["filmId"] == default_result["defaultId"], default_result
             assert default_result["duration"] == 10, default_result
             assert set(default_result["styles"]) == EXPECTED, default_result
+            # A drawing-layer switch must leave actor reports and RNG consumption identical.
+            layer_result = default_page.evaluate("""() => {
+              const probe = rng(97531), expected = rng(97531);
+              const first = probe();
+              const baseline = [0.5, 1.5, 2.5, 4.5].map(t => JSON.stringify(renderAt(t).people));
+              FILM.characterRenderLayer = 'flork_alt';
+              const alternative = [0.5, 1.5, 2.5, 4.5].map(t => JSON.stringify(renderAt(t).people));
+              const consumed = [first, probe(), probe()];
+              const reference = [expected(), expected(), expected()];
+              FILM.characterRenderLayer = undefined;
+              return {baseline, alternative, consumed, reference,
+                available: !!window.StickmanFlorkAlt && StickmanFlorkAlt.id === 'flork_alt'};
+            }""")
+            assert layer_result["available"], layer_result
+            assert layer_result["baseline"] == layer_result["alternative"], (
+                "Flork renderer changed motion reports", layer_result
+            )
+            assert layer_result["consumed"] == layer_result["reference"], (
+                "Flork renderer consumed RNG values", layer_result
+            )
             default_page.close()
 
             motion_reports = {}
