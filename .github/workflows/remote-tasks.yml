@@ -137,12 +137,20 @@ jobs:
               ;;
           esac
           status=0
-          mkdir -p exports style-renders
+          mkdir -p exports
+          render_dirs=()
+          cleanup_render_dirs() {
+            for dir in "${render_dirs[@]}"; do
+              rm -rf -- "$dir"
+            done
+          }
+          trap cleanup_render_dirs EXIT
           for style_id in "${styles[@]}"; do
             echo "===== STYLE: $style_id =====" | tee -a ../reports/video-render.log
-            render_dir="style-renders/$style_id"
-            rm -rf "$render_dir"
-            mkdir -p "$render_dir"
+            # Keep the temporary page at the same directory depth as documentary_first_test,
+            # so its ../engine/* script URLs continue to resolve. mktemp prevents name collisions.
+            render_dir="$(mktemp -d ".style-render-$style_id.XXXXXX")"
+            render_dirs+=("$render_dir")
             cp -a documentary_first_test/. "$render_dir/"
             python scripts/build.py "$render_dir" --out "master-$style_id.mp4" --style "$style_id" >> ../reports/video-render.log 2>&1
             step_status=$?
