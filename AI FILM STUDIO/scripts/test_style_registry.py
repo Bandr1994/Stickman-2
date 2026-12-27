@@ -52,6 +52,8 @@ def main():
                 appearanceStyleId: after._styleId,
                 paletteLoaded: after.skin === selected.appearance.palette.skin &&
                   after.cloth === selected.appearance.palette.cloth,
+                expressive: registry.resolve('expressive_comic'),
+                expressiveAppearance: registry.applyCharacterAppearance(before, 'expressive_comic'),
                 filmStyleId: FILM.styleId,
                 filmProfileName: FILM.styleProfile && FILM.styleProfile.name
               };
@@ -68,16 +70,21 @@ def main():
     assert result["defaultId"] == "cinematic_historical_stickman", result
     assert result["selectedId"] == result["defaultId"], result
     assert result["selectedName"] == "Cinematic Historical Stickman", result
-    assert result["listed"] == [result["defaultId"]], result
+    assert result["listed"] == [result["defaultId"], "expressive_comic"], result
     assert result["sourceUnchanged"], result
     assert result["appearanceStyleId"] == result["defaultId"], result
     assert result["paletteLoaded"], result
+    assert result["expressive"]["id"] == "expressive_comic", result
+    assert result["expressive"]["appearance"]["line"]["expressiveMarks"], result
+    assert result["expressiveAppearance"]["_styleId"] == "expressive_comic", result
+    assert result["expressiveAppearance"]["_styleLook"]["width"] == 10, result
     assert result["filmStyleId"] == result["defaultId"], result
     assert result["filmProfileName"] == "Cinematic Historical Stickman", result
     print("STYLE REGISTRY: PASS")
     print("WINDOW READY: PASS (window.READY === true)")
     print("DEFAULT STYLE:", result["selectedName"])
     print("STYLE COUNT:", len(result["listed"]))
+    print("EXPRESSIVE COMIC: PASS (appearance-only adapter)")
     print("APPEARANCE ADAPTER: PASS (source appearance unchanged)")
     print("FILM DEFAULT LOAD: PASS")
 

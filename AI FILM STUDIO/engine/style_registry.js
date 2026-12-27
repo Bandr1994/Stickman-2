@@ -25,6 +25,35 @@
         accessoriesLayer: 'historical-accessories',
         lighting: 'warm-directional-cinematic'
       }
+    },
+    expressive_comic: {
+      id: 'expressive_comic',
+      name: 'Expressive Comic',
+      characterPresetId: 'cinematic_story',
+      appearance: {
+        palette: {
+          skin: '#FFE6B8', cloth: '#F4C542', hood: '#24212B',
+          hand: '#FFE6B8', face: '#17131C', leg: '#292536',
+          shoe: '#111018', finger: '#17131C'
+        },
+        line: {
+          width: 10, contrast: 1.38, accent: '#F04B35',
+          rim: '#FFF0A8', expressiveMarks: true,
+          propOutline: '#211B27', propHighlight: '#FFF0A8'
+        },
+        finish: {
+          warmth: 0.12, vignette: 0.08, atmosphericDepth: false,
+          saturation: 1.18, halftone: false
+        }
+      },
+      rendering: {
+        silhouette: 'bold-ink-comic-stickman',
+        costumeLayer: 'high-contrast-costume-overlay',
+        accessoriesLayer: 'comic-historical-accessories',
+        lighting: 'graphic-high-contrast',
+        tools: 'bold-outline-with-accent-highlights',
+        hat: 'outlined-brim-with-accent-band-and-stitch'
+      }
     }
   };
 

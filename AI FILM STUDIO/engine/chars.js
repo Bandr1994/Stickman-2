@@ -12,7 +12,7 @@ const UA=102,FA=98,HR=96,TH=235,THIGH=130,SHIN=130,STANDY=TH+250,TW=215;
    hands{l,r}(rig units) showH{l,r} tuck{l,r} walk feet{l,r} noLegs noFace bend(hip lean radians)
    accessories: hat glasses glassY glassR  coat flutter: flut time
    Idle arms end with no hand, on purpose. Show a hand only when it is doing something. */
-function drawPerson(x,ch,p){if(window.StickmanStyles&&(p.style||(typeof FILM!=='undefined'&&FILM.characterStyle)))ch=window.StickmanStyles.apply(ch,p.style||(FILM&&FILM.characterStyle));x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);const br=Math.sin(p.breath||0)*3,face=p.face||1;
+function drawPerson(x,ch,p){const selectedStyle=p.style||(typeof FILM!=='undefined'&&FILM.styleId);if(window.StickmanStyleRegistry&&selectedStyle)ch=window.StickmanStyleRegistry.applyCharacterAppearance(ch,selectedStyle);else if(window.StickmanStyles&&(p.style||(typeof FILM!=='undefined'&&FILM.characterStyle)))ch=window.StickmanStyles.apply(ch,p.style||(FILM&&FILM.characterStyle));x.save();if(ch._styleLook&&ch._styleLook.expressiveMarks)x.filter='contrast(1.18) saturate(1.12)';x.translate(p.x,p.y);x.scale(p.s,p.s);const br=Math.sin(p.breath||0)*3,face=p.face||1;
  const ft=p.feet||{l:[-48,STANDY],r:[48,STANDY]};
  if(!p.noLegs)for(const k of (face<0?['r','l']:['l','r'])){const hip=[k=='l'?-46:46,TH-14],f=ft[k],r=ik(hip,f,THIGH,SHIN,face<0?1:-1);limb(x,hip,r.e,62,50,ch.leg);limb(x,r.e,r.h,50,38,ch.leg);
   x.fillStyle=ch.shoe;x.beginPath();x.roundRect(r.h[0]-(face<0?58:20),r.h[1]+6,78,28,13);x.fill();
@@ -49,9 +49,18 @@ function drawPerson(x,ch,p){if(window.StickmanStyles&&(p.style||(typeof FILM!=='
   if(p.open>.02){x.ellipse(mx,my+6,14+p.open*7,5+p.open*17,0,0,7);x.fill()}else{x.moveTo(mx-mw,my-m*5);x.quadraticCurveTo(mx,my+m*22,mx+mw,my-m*5);x.stroke()}
   if(p.glasses){x.save();x.translate(0,p.glassY||0);x.rotate(p.glassR||0);x.fillStyle='#0d0b14';for(const s of [-1,1]){x.beginPath();x.roundRect(fx+s*32-26,fy-15,52,31,12);x.fill()}x.strokeStyle='#0d0b14';x.lineWidth=5;x.beginPath();x.moveTo(fx-8,fy-6);x.lineTo(fx+8,fy-6);x.moveTo(fx-58,fy-6);x.lineTo(-92,fy-14);x.moveTo(fx+58,fy-6);x.lineTo(92,fy-14);x.stroke();x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=3;x.beginPath();x.moveTo(fx-48,fy+7);x.lineTo(fx-34,fy-7);x.stroke();x.restore()}}
  if(window.StickmanHistoricalArt)window.StickmanHistoricalArt.drawHeadwear(x,ch,p);
- if(p.hat){x.fillStyle='#14111B';x.beginPath();x.ellipse(0,-68,150,20,0,0,7);x.fill();x.beginPath();x.moveTo(-82,-70);x.quadraticCurveTo(-78,-165,-30,-168);x.quadraticCurveTo(0,-154,30,-168);x.quadraticCurveTo(78,-165,82,-70);x.closePath();x.fill();x.fillStyle='#8E2F2C';x.fillRect(-81,-94,162,18);x.strokeStyle='rgba(255,190,150,.32)';x.lineWidth=3;x.beginPath();x.moveTo(-140,-62);x.quadraticCurveTo(0,-48,140,-62);x.stroke()}
+ if(p.hat){const comic=!!(ch._styleLook&&ch._styleLook.expressiveMarks);x.fillStyle=comic?'#211B27':'#14111B';x.strokeStyle=comic?'#FFF0A8':'#14111B';x.lineWidth=comic?7:1;x.beginPath();x.ellipse(0,-68,150,20,0,0,7);x.fill();if(comic)x.stroke();x.beginPath();x.moveTo(-82,-70);x.quadraticCurveTo(-78,-165,-30,-168);x.quadraticCurveTo(0,-154,30,-168);x.quadraticCurveTo(78,-165,82,-70);x.closePath();x.fill();if(comic)x.stroke();x.fillStyle=comic?'#F04B35':'#8E2F2C';x.fillRect(-81,-94,162,18);x.strokeStyle=comic?'#FFF0A8':'rgba(255,190,150,.32)';x.lineWidth=comic?4:3;x.beginPath();x.moveTo(-140,-62);x.quadraticCurveTo(0,-48,140,-62);x.stroke();if(comic){x.strokeStyle='#211B27';x.lineWidth=3;x.beginPath();for(let sx=-66;sx<=66;sx+=22){x.moveTo(sx,-90);x.lineTo(sx+8,-90)}x.stroke()}}
+ if(ch._styleLook&&ch._styleLook.expressiveMarks){
+  // Fixed, pose-relative comic emphasis strokes; no random source or rig geometry is touched.
+  x.save();x.strokeStyle=ch._styleLook.accent||'#F04B35';x.lineWidth=7;x.lineCap='round';
+  const intensity=Math.max(.25,Math.min(1,(p.open||0)*2.5+Math.abs(p.brow||0)*.55));
+  x.globalAlpha=.72*intensity;
+  x.beginPath();x.moveTo(-HR-35,-42);x.lineTo(-HR-58,-58);x.moveTo(HR+30,-38);x.lineTo(HR+52,-54);
+  if((p.open||0)>.08){x.moveTo(-HR-42,24);x.lineTo(-HR-64,30);x.moveTo(HR+42,24);x.lineTo(HR+64,30)}
+  x.stroke();x.restore();
+ }
  x.restore();x.restore()}
-// Rim light: a tinted, offset copy of the silhouette under the figure. Legs are skipped because rim on dark trousers reads as an outline.
+ // Rim light: a tinted, offset copy of the silhouette under the figure. Legs are skipped because rim on dark trousers reads as an outline.
 function personRim(dst,ch,p,rimCol='rgba(255,196,150,1)',dx=4,dy=-1){const qr=Object.assign({},p,{noLegs:true}),t2=L.tmp2,tc=t2.getContext('2d');tc.setTransform(1,0,0,1,0,0);tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);tc.setTransform(dst.getTransform());drawPerson(tc,ch,qr);tc.setTransform(1,0,0,1,0,0);tc.globalCompositeOperation='source-in';tc.fillStyle=rimCol;tc.fillRect(0,0,W,H);tc.globalCompositeOperation='source-over';dst.save();dst.setTransform(1,0,0,1,0,0);dst.drawImage(t2,dx,dy);dst.restore();drawPerson(dst,ch,p);return p}
 // actor(x,id,ch,p,cam): rim + draw + report for audit. Use this for every character.
 function actor(x,id,ch,p,cam,rim='rgba(255,196,150,1)',side=1){if(typeof applySecondaryMotion==='function')applySecondaryMotion(p,REPORT?.t??p.time??0,{breath:.16,sway:p.walk?.004:.009,headFollow:1.15,phase:(id.length%7)*.31});if(typeof drawGroundShadow==='function')drawGroundShadow(x,p.x,p.y+(STANDY+22)*p.s,p.s,{alpha:.23,width:118,depth:18,blur:9});personRim(x,ch,p,rim,side*(3+1.4*(cam?cam.z:1)),-1);report(id,p);return p}

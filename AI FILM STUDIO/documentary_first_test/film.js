@@ -60,9 +60,12 @@ function shovel(x,t){
  x.translate(940,600);
  x.rotate(active*(.075+.105*drive));
  x.translate(-940,-600);
- x.strokeStyle='#704A2F';x.lineWidth=17;x.lineCap='round';
+ const comic=FILM.styleId==='expressive_comic';
+ x.lineCap='round';x.strokeStyle=comic?'#211B27':'#704A2F';x.lineWidth=comic?23:17;
  x.beginPath();x.moveTo(940,600);x.lineTo(1032,830);x.stroke();
- x.fillStyle='#9AA3A4';x.strokeStyle='#4C5558';x.lineWidth=5;
+ x.strokeStyle=comic?'#F4C542':'#704A2F';x.lineWidth=comic?13:17;
+ x.beginPath();x.moveTo(940,600);x.lineTo(1032,830);x.stroke();
+ x.fillStyle=comic?'#F4C542':'#9AA3A4';x.strokeStyle=comic?'#211B27':'#4C5558';x.lineWidth=comic?8:5;
  x.beginPath();x.moveTo(1002,816);x.lineTo(1061,820);x.lineTo(1044,878);
  x.quadraticCurveTo(1022,892,1007,866);x.closePath();x.fill();x.stroke();
  x.restore();
