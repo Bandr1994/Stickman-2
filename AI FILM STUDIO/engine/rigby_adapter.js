@@ -93,10 +93,9 @@
     const cfg=a.manifest.transform||{},pose=poseAt(a,a.manifest.animation,t-(a.manifest.start||0),a.manifest.loop!==false);
     ctx.save();
     const zoom=cam?.z??1,roll=cam?.roll??0,cx=cam?.x??W/2,cy=cam?.y??H/2;
+    // First place the rig in Stickman's 1920x1080 world, then apply the exact same camera transform as camT().
     ctx.translate(W/2-cx,H/2-cy);ctx.translate(cx,cy);ctx.rotate(roll);ctx.scale(zoom,zoom);ctx.translate(-cx,-cy);
-    ctx.translate(W/2, H/2);ctx.scale(1,-1);
-    ctx.translate((cfg.x||0)-(cam?.x??W/2),(cfg.y||0)-(cam?.y??H/2));
-    ctx.scale(cfg.scale??1,cfg.scale??1);
+    ctx.translate(cfg.x??W/2,cfg.y??H/2);ctx.scale(cfg.scale??1,-(cfg.scale??1));
     renderGeometry(ctx,a.sk,pose,a.lookup,runtime,{opacity:cfg.opacity??1});
     ctx.restore();
    }
