@@ -35,3 +35,15 @@ Use the camera rig in `engine/core.js` for every new storyboard. Keep movement m
 - **Impact/action:** use brief, low-amplitude shake only at the impact, then settle; do not shake continuously.
 - **Transitions:** settle the camera before a cut when possible; do not let camera motion hide essential action or text.
 Use camera keyframes for planned moves and the optional per-shot `FILM.camera(shot,u,t)` callback for additional motion. The rig supports pan, crane, push, pull, target follow, zoom, roll, and deterministic shake. Keep zoom within a readable range and keep important faces/props inside the safe frame.
+
+## Cinematic lighting and shadows
+Use the shared helpers in `engine/core.js` rather than drawing hard black shapes.
+- Every character rendered through `actor()` receives a soft elliptical ground shadow. Tune its alpha and blur for the surface and distance.
+- Use `drawCastShadow()` for important props or architecture when a visible directional cast shadow helps explain the light source.
+- Add a per-shot `FILM.lighting(shot,u,t)` callback when a scene needs lighting. It may return:
+  - `ambient`: 0–1 subtle ambient grade strength, with optional `tint` as an RGB string such as `"255,224,190"`.
+  - `glow`: array of practical light sources, each with `x,y,radius,alpha,color`.
+  - `beam`: array of soft directional light beams, each with `x,y,width,height,alpha,color`.
+  - `vignette`: 0–0.65 edge falloff; set `false` to disable.
+- Keep faces readable; avoid crushed blacks, clipped highlights, and multiple competing key lights. Match shadow direction to the strongest visible light source.
+- Use warm practical lights for interiors and sunset, cool ambient fill for night/exterior scenes, and restrained beams only when haze or dust is present.
