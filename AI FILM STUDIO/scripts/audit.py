@@ -71,7 +71,10 @@ with sync_playwright() as p:
 r = subprocess.run([ffmpeg(), "-hide_banner", "-i", mp4.name, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 tail = r[r.rfind("Summary:"):]
 g = lambda pat: (re.findall(pat, tail) or ["?"])[0]
-print(f"sound: {g(r'I:\s+(-?[\d.]+)')} LUFS, range {g(r'LRA:\s+([\d.]+)')} LU, peak {g(r'Peak:\s+(-?[\d.]+)')} dBFS. Target about -17 LUFS, peak under -1.")
+sound_i = g(r'I:\s+(-?[\d.]+)')
+sound_lra = g(r'LRA:\s+([\d.]+)')
+sound_peak = g(r'Peak:\s+(-?[\d.]+)')
+print(f"sound: {sound_i} LUFS, range {sound_lra} LU, peak {sound_peak} dBFS. Target about -17 LUFS, peak under -1.")
 times = np.linspace(.5, info["dur"] - .5, 12)
 for i, t in enumerate(times):
     subprocess.run([ffmpeg(), "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", mp4.name, "-frames:v", "1", "-vf", "scale=640:-1", f"shots/sheet_{i:02d}.jpg"], check=False)
