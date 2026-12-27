@@ -33,8 +33,8 @@ def seeded_page(browser, folder, seed):
     # Seed Math.random before any film scripts execute. This does not add or
     # assume an engine API; it gives each isolated page a reproducible seed.
     page.add_init_script(
-        """(seed) => {
-          let state = seed >>> 0;
+        """(() => {
+          let state = __STICKMAN_TEST_SEED__ >>> 0;
           Math.random = () => {
             state = (state + 0x6D2B79F5) >>> 0;
             let value = state;
@@ -42,8 +42,7 @@ def seeded_page(browser, folder, seed):
             value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
             return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
           };
-        }""",
-        seed,
+        })();""".replace("__STICKMAN_TEST_SEED__", str(int(seed))),
     )
     page.goto(page_url(folder))
     page.wait_for_function("window.READY === true", timeout=120000)
