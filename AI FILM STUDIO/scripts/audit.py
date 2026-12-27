@@ -86,3 +86,6 @@ for i in iss:
     kinds.setdefault(re.sub(r"[\d.]+", "#", i), []).append(i)
 for k, v in kinds.items():
     print(f"  {len(v)} x {v[0]}" + (f" ... {v[-1]}" if len(v) > 1 else ""))
+
+if iss:
+    raise SystemExit(1)
