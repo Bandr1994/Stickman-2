@@ -47,6 +47,20 @@ function contact(name,a,b){if(REPORT)REPORT.contacts.push([name,a,b])}
 function shotAt(f){const c=FILM.cuts;let s=0;for(let i=0;i<c.length-1;i++)if(f>=c[i])s=i;return s}
 window.renderAt=function(t){const dur=FILM.dur;t=clamp(t,0,dur-1/60);const f=Math.round(t*FPS),s=shotAt(f),c=FILM.cuts,u=(f-c[s])/(c[s+1]-c[s]);
  REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const cam=FILM.cam(s,u,t);FILM.draw(t,cam,s,u);
- finish(ctx,t,FILM.warm?FILM.warm(t):0);const fi=FILM.fadeIn??.5,fo=FILM.fadeOut??.6;fadeTo(ctx,Math.max(fi>0?1-seg(t,0,fi):0,fo>0?seg(t,dur-fo,dur-.03):0));
+ if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});\n finish(ctx,t,FILM.warm?FILM.warm(t):0);const fi=FILM.fadeIn??.5,fo=FILM.fadeOut??.6;fadeTo(ctx,Math.max(fi>0?1-seg(t,0,fi):0,fo>0?seg(t,dur-fo,dur-.03):0));
  return REPORT};
 window.bootFilm=()=>{window.CUTF=FILM.cuts;window.DUR=FILM.dur;window.EVENTS=EVENTS;window.PLANTS=FILM.plants?FILM.plants():{};window.READY=true};
+
+// ===== ENVIRONMENT SYSTEM: atmospheric depth, weather, and reusable background helpers. =====
+function envRand(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const ENV_PARTICLES=(()=>{const r=envRand(431),a=[];for(let i=0;i<110;i++)a.push({x:r()*W,y:r()*H,z:.25+r()*.75,phase:r()*Math.PI*2,size:.7+r()*2.2,speed:5+r()*18});return a})();
+function drawAtmosphere(x,t,opts={}){
+ const haze=clamp(opts.haze??.035,0,.22),warm=clamp(opts.warmth??0,-1,1),dust=clamp(opts.dust??.18,0,1);
+ if(haze>0){const y=H*(opts.horizon??.62),g=x.createLinearGradient(0,y-H*.18,0,y+H*.32);g.addColorStop(0,'rgba(190,174,210,0)');g.addColorStop(.48,'rgba('+(warm>0?235:150)+','+(warm>0?190:170)+','+(warm>0?160:210)+','+haze+')');g.addColorStop(1,'rgba(100,115,155,0)');x.save();x.globalCompositeOperation='screen';x.fillStyle=g;x.fillRect(0,y-H*.18,W,H*.5);x.restore()}
+ if(dust>0){x.save();x.globalCompositeOperation='screen';for(const p of ENV_PARTICLES){const px=(p.x+Math.sin(t*.18+p.phase)*18*p.z+W*2)%W,py=(p.y-t*p.speed*p.z+H*20)%H;x.globalAlpha=dust*.13*p.z;x.fillStyle=warm>=0?'#FFE5B5':'#D9E6FF';x.beginPath();x.arc(px,py,p.size*p.z,0,Math.PI*2);x.fill()}x.restore()}
+ if(opts.light){const lx=opts.light.x??W*.72,ly=opts.light.y??H*.2,spread=opts.light.spread??.32,alpha=clamp(opts.light.alpha??.08,0,.25);x.save();x.globalCompositeOperation='screen';x.globalAlpha=alpha;const g=x.createRadialGradient(lx,ly,4,lx,ly,H*spread*2.2);g.addColorStop(0,'rgba(255,230,180,.7)');g.addColorStop(1,'rgba(255,220,170,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()}
+ if(opts.weather==='rain'||opts.weather==='snow'){const rain=opts.weather==='rain',count=Math.min(260,Math.max(0,opts.density??90)),r=envRand(opts.seed??17);x.save();x.lineCap='round';for(let i=0;i<count;i++){const bx=r()*W,by=(r()*H+t*(rain?520:38)*(0.55+r()))%(H+30)-15;x.globalAlpha=rain?.12+r()*.18:.35;x.strokeStyle=rain?'#DCE8FF':'#FFFFFF';x.fillStyle='#FFFFFF';if(rain){x.lineWidth=.8+r()*1.1;x.beginPath();x.moveTo(bx,by);x.lineTo(bx-7,by+24);x.stroke()}else{x.beginPath();x.arc(bx,by,1+r()*2,0,Math.PI*2);x.fill()}}x.restore()}
+}
+function drawDistantSilhouette(x,base,seed=1,opts={}){const r=envRand(seed),min=opts.minWidth??55,max=opts.maxWidth??135,minH=opts.minHeight??70,maxH=opts.maxHeight??240;x.save();x.fillStyle=opts.color??'rgba(35,31,65,.42)';let px=opts.start??-80;while(px<W+100){const w=min+r()*(max-min),h=minH+r()*(maxH-minH);x.fillRect(px,base-h,w,h+40);if(opts.windows){x.fillStyle=opts.windowColor??'rgba(255,210,145,.22)';for(let wy=base-h+18;wy<base-18;wy+=34)for(let wx=px+12;wx<px+w-8;wx+=25)if(r()>.45)x.fillRect(wx,wy,7,12);x.fillStyle=opts.color??'rgba(35,31,65,.42)'}px+=w+8+r()*24}x.restore()}
+function drawEnvironmentGlow(x,cx,cy,radius,color='255,205,145',alpha=.22){const g=x.createRadialGradient(cx,cy,1,cx,cy,radius);g.addColorStop(0,'rgba('+color+','+alpha+')');g.addColorStop(1,'rgba('+color+',0)');x.save();x.globalCompositeOperation='screen';x.fillStyle=g;x.fillRect(cx-radius,cy-radius,radius*2,radius*2);x.restore()}
+function environmentPass(x,t,opts={}){drawAtmosphere(x,t,opts)}
