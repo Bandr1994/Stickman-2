@@ -14,7 +14,20 @@ function mk(w=W,h=H){const c=document.createElement('canvas');c.width=w;c.height
 const main=document.getElementById('c2d')||document.getElementById('c');const ctx=main.getContext('2d');
 // Layers are created on first use: layer('bg') etc.
 const L={tmp:mk(),tmp2:mk()};
-function clr(c){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';return x}
+function resetCanvasContext(x){
+ // A render may be requested in any timestamp order. Reset the complete 2D state,
+ // not only the transform/alpha fields, so one frame cannot contaminate the next.
+ if(typeof x.reset==='function')x.reset();
+ else{
+  x.setTransform(1,0,0,1,0,0);
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';
+  x.shadowColor='rgba(0,0,0,0)';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;
+  x.setLineDash([]);x.lineDashOffset=0;x.lineCap='butt';x.lineJoin='miter';
+ }
+ x.clearRect(0,0,W,H);
+ return x;
+}
+function clr(c){const x=c.getContext('2d');resetCanvasContext(x);return x}
 function camT(x,c,pf=1){const z=1+(c.z-1)*pf,cx=W/2+(c.x-W/2)*pf,cy=H/2+(c.y-H/2)*pf,roll=(c.roll||0)*pf;x.setTransform(1,0,0,1,W/2-cx,H/2-cy);x.translate(cx,cy);x.rotate(roll);x.scale(z,z);x.translate(-cx,-cy)}
 // layer(name,cam,parallax): clears the layer, applies the camera, returns the context.
 function layer(name,cam,pf=1){if(!L[name])L[name]=mk();const x=clr(L[name]);if(cam)camT(x,cam,pf);return x}
@@ -50,7 +63,8 @@ function lightingPass(x,t,o={}){
 // Soft elliptical ground shadow under a character or prop, drawn in world coordinates.
 function drawGroundShadow(x,cx,floorY,scale=1,o={}){const rx=(o.width??118)*scale,ry=(o.depth??19)*scale,dx=(o.offsetX??10)*scale,dy=(o.offsetY??3)*scale;x.save();x.globalCompositeOperation='multiply';x.globalAlpha=clamp(o.alpha??.24,0,.65);x.filter='blur('+(o.blur??9)*scale+'px)';x.fillStyle=o.color??'#171322';x.beginPath();x.ellipse(cx+dx,floorY+dy,rx,ry,o.angle??0,0,Math.PI*2);x.fill();x.restore()}
 function drawCastShadow(x,x1,y1,x2,y2,width=18,o={}){x.save();x.globalCompositeOperation='multiply';x.globalAlpha=clamp(o.alpha??.2,0,.6);x.strokeStyle=o.color??'#171322';x.lineWidth=width;x.lineCap='round';x.filter='blur('+(o.blur??5)+'px)';x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
-\n// ---- timeline + reports -----
+
+// ---- timeline + reports -----
 const EVENTS=[];const say=(t,k,o={})=>EVENTS.push(Object.assign({t,k},o));
 let REPORT=null; // filled per frame for audit.py
 function report(id,p,extra={}){if(!REPORT)return;REPORT.people[id]=Object.assign({x:p.x,y:p.y,s:p.s,face:p.face||1,walk:!!p.walk,settle:!!p.settle,hand:p._h,over:p._over,elbow:p._e,tuck:p.tuck||{},world:p._w||null},extra)}
@@ -85,9 +99,10 @@ function cameraMotion(base,t,opts={}){
 }
 function shotAt(f){const c=FILM.cuts;let s=0;for(let i=0;i<c.length-1;i++)if(f>=c[i])s=i;return s}
 window.renderAt=function(t){const dur=FILM.dur;t=clamp(t,0,dur-1/60);const f=Math.round(t*FPS),s=shotAt(f),c=FILM.cuts,u=(f-c[s])/(c[s+1]-c[s]);
- REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const baseCam=FILM.cam(s,u,t),cam=cameraMotion(baseCam,t,FILM.camera?FILM.camera(s,u,t):{});FILM.draw(t,cam,s,u);
+ resetCanvasContext(ctx);REPORT={t,f,sh:s,people:{},contacts:[],sym:0};const baseCam=FILM.cam(s,u,t),cam=cameraMotion(baseCam,t,FILM.camera?FILM.camera(s,u,t):{});FILM.draw(t,cam,s,u);
  if(typeof drawVisualEffects==='function')drawVisualEffects(ctx,t,FILM.effects?FILM.effects(t):[]);
- if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});\n if(typeof lightingPass==='function')lightingPass(ctx,t,FILM.lighting?FILM.lighting(t):{});
+ if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});
+ if(typeof lightingPass==='function')lightingPass(ctx,t,FILM.lighting?FILM.lighting(t):{});
  finish(ctx,t,FILM.warm?FILM.warm(t):0);const fi=FILM.fadeIn??.5,fo=FILM.fadeOut??.6;fadeTo(ctx,Math.max(fi>0?1-seg(t,0,fi):0,fo>0?seg(t,dur-fo,dur-.03):0));
  return REPORT};
 window.bootFilm=()=>{window.CUTF=FILM.cuts;window.DUR=FILM.dur;window.EVENTS=EVENTS;window.PLANTS=FILM.plants?FILM.plants():{};window.READY=true};
