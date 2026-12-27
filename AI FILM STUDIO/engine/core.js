@@ -91,7 +91,7 @@ window.renderAt=function(t){const dur=FILM.dur;t=clamp(t,0,dur-1/60);const f=Mat
  if(typeof environmentPass==='function')environmentPass(ctx,t,FILM.environment?FILM.environment(t):{});\n if(typeof lightingPass==='function')lightingPass(ctx,t,FILM.lighting?FILM.lighting(t):{});
  finish(ctx,t,FILM.warm?FILM.warm(t):0);const fi=FILM.fadeIn??.5,fo=FILM.fadeOut??.6;fadeTo(ctx,Math.max(fi>0?1-seg(t,0,fi):0,fo>0?seg(t,dur-fo,dur-.03):0));
  return REPORT};
-window.bootFilm=()=>{window.CUTF=FILM.cuts;window.DUR=FILM.dur;window.EVENTS=EVENTS;window.PLANTS=FILM.plants?FILM.plants():{};window.READY=true};
+window.bootFilm=()=>{window.CUTF=FILM.cuts;window.DUR=FILM.dur;window.EVENTS=EVENTS;window.PLANTS=FILM.plants?FILM.plants():{};window.READY=false;Promise.resolve(window.RIGBY_READY).then(()=>{window.READY=true;});};
 
 // ===== ENVIRONMENT SYSTEM: atmospheric depth, weather, and reusable background helpers. =====
 function envRand(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
