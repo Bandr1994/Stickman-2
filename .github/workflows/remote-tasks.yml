@@ -189,6 +189,8 @@ jobs:
             fi
             echo "### Export stream properties: $style_id" >> ../reports/video-render.log
             ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels -show_entries format=duration -of default=noprint_wrappers=1 "$export_mp4" >> ../reports/video-render.log 2>&1 || status=$?
+            archive="exports/documentary-first-test-$style_id.zip"
+            zip -j -q "$archive" "$export_mp4"
             echo "### FFmpeg ebur128 (integrated loudness and true peak): $style_id" >> ../reports/video-render.log
             ffmpeg -hide_banner -i "$export_mp4" -af ebur128=peak=true -f null - >> ../reports/video-render.log 2>&1 || status=$?
           done
@@ -232,7 +234,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stickman-cinematic_historical_stickman
-          path: AI FILM STUDIO/exports/documentary-first-test-cinematic_historical_stickman.mp4
+          path: |
+            AI FILM STUDIO/exports/documentary-first-test-cinematic_historical_stickman.mp4
+            AI FILM STUDIO/exports/documentary-first-test-cinematic_historical_stickman.zip
           if-no-files-found: ignore
           retention-days: 14
       - name: Upload expressive_comic MP4 artifact
@@ -240,7 +244,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stickman-expressive_comic
-          path: AI FILM STUDIO/exports/documentary-first-test-expressive_comic.mp4
+          path: |
+            AI FILM STUDIO/exports/documentary-first-test-expressive_comic.mp4
+            AI FILM STUDIO/exports/documentary-first-test-expressive_comic.zip
           if-no-files-found: ignore
           retention-days: 14
       - name: Upload educational_explainer MP4 artifact
@@ -248,7 +254,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stickman-educational_explainer
-          path: AI FILM STUDIO/exports/documentary-first-test-educational_explainer.mp4
+          path: |
+            AI FILM STUDIO/exports/documentary-first-test-educational_explainer.mp4
+            AI FILM STUDIO/exports/documentary-first-test-educational_explainer.zip
           if-no-files-found: ignore
           retention-days: 14
       - name: Upload ancient_civilization MP4 artifact
@@ -256,7 +264,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stickman-ancient_civilization
-          path: AI FILM STUDIO/exports/documentary-first-test-ancient_civilization.mp4
+          path: |
+            AI FILM STUDIO/exports/documentary-first-test-ancient_civilization.mp4
+            AI FILM STUDIO/exports/documentary-first-test-ancient_civilization.zip
           if-no-files-found: ignore
           retention-days: 14
       - name: Upload technical_discovery MP4 artifact
@@ -264,7 +274,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stickman-technical_discovery
-          path: AI FILM STUDIO/exports/documentary-first-test-technical_discovery.mp4
+          path: |
+            AI FILM STUDIO/exports/documentary-first-test-technical_discovery.mp4
+            AI FILM STUDIO/exports/documentary-first-test-technical_discovery.zip
           if-no-files-found: ignore
           retention-days: 14
       - name: Upload scientific_documentary MP4 artifact
@@ -272,7 +284,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stickman-scientific_documentary
-          path: AI FILM STUDIO/exports/documentary-first-test-scientific_documentary.mp4
+          path: |
+            AI FILM STUDIO/exports/documentary-first-test-scientific_documentary.mp4
+            AI FILM STUDIO/exports/documentary-first-test-scientific_documentary.zip
           if-no-files-found: ignore
           retention-days: 14
       - name: Set final result

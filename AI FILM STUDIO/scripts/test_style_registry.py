@@ -80,7 +80,7 @@ def main():
                   registry.applyFilm(film, FILM.styleId);
                   const random = rng(246813579);
                   const rngValues = [random(), random(), random()];
-                  const reports = [1, 3.5, 5.25, 8.5].map(t => {
+                  const reports = [0.5, 1.5, 2.5, 4.5].map(t => {
                     const report = renderAt(t);
                     return JSON.stringify(report.people);
                   });

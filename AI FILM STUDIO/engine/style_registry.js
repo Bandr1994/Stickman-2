@@ -54,7 +54,7 @@
         tools: 'bold-outline-with-accent-highlights',
         hat: 'outlined-brim-with-accent-band-and-stitch'
       }
-    }
+    },
     educational_explainer: {
       id: 'educational_explainer', name: 'Educational Explainer', characterPresetId: 'cinematic_story',
       visualProfileId: 'educational_explainer',
