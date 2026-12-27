@@ -29,7 +29,7 @@ def info(folder, style_id):
 
 
 def worker(a):
-    folder, shots, cuts, tmp, style_id = a
+    folder, shots, cuts, tmp, style_id, duration = a
     from playwright.sync_api import sync_playwright
     os.chdir(folder)
     with sync_playwright() as p:
@@ -72,7 +72,7 @@ def main():
             k = load.index(min(load)); buckets[k].append(s); load[k] += cuts[s + 1] - cuts[s]
         if todo:
             with mp.get_context("spawn").Pool(jobs) as pool:
-                pool.map(worker, [(str(folder), sorted(b), cuts, str(parts), style_id) for b in buckets if b])
+                pool.map(worker, [(str(folder), sorted(b), cuts, str(parts), style_id, o.duration) for b in buckets if b])
     missing = [s for s in range(n) if not (parts / f"shot_{s:03d}.mp4").exists()]
     if missing:
         sys.exit(f"shots not rendered: {missing}. Run the same command again to resume.")
