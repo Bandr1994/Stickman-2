@@ -24,3 +24,14 @@ Use the project's style catalog and choose based on narrative fit, not user prom
 - Review `film_name/production_plan.md` and `production_plan.json`.
 - Only after the user's explicit approval: `python3 scripts/cinematic_director.py approve --project film_name --confirm yes`
 - This unlocks `scene_generation_prompts.md`; it does not itself call a provider or render a video.
+
+## Camera language and movement
+Use the camera rig in `engine/core.js` for every new storyboard. Keep movement motivated by story and avoid continuous motion without purpose.
+- **Establishing shot:** begin wide; use a slow push-in to reveal the location and guide attention.
+- **Character emphasis:** use a gentle push-in or a controlled pan toward the speaking/acting character.
+- **Tracking:** update the camera target smoothly to follow a moving character; preserve screen direction and enough look-room.
+- **Reveal:** use a pan or crane move to uncover a prop, threat, or new part of the environment.
+- **Emotional beat:** use a restrained push-in; reserve roll for deliberate disorientation, not ordinary dialogue.
+- **Impact/action:** use brief, low-amplitude shake only at the impact, then settle; do not shake continuously.
+- **Transitions:** settle the camera before a cut when possible; do not let camera motion hide essential action or text.
+Use camera keyframes for planned moves and the optional per-shot `FILM.camera(shot,u,t)` callback for additional motion. The rig supports pan, crane, push, pull, target follow, zoom, roll, and deterministic shake. Keep zoom within a readable range and keep important faces/props inside the safe frame.
