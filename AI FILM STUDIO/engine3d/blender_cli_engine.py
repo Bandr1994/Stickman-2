@@ -15,7 +15,7 @@ import os
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 
 def parse_args():
@@ -87,22 +87,22 @@ def add_cylinder_between(name, start, end, radius, mat, parent=None):
     delta = end_v - start_v
     bpy.ops.mesh.primitive_cylinder_add(
         vertices=20, radius=radius, depth=max(delta.length, 0.001),
-        location=(start_v + end_v) * 0.5
+        location=(0, 0, 0)
     )
     obj = bpy.context.object
     obj.name = name
+    obj.data.materials.append(mat)
     obj.rotation_mode = "QUATERNION"
     obj.rotation_quaternion = delta.to_track_quat("Z", "Y")
-    obj.data.materials.append(mat)
     if parent:
         obj.parent = parent
-        obj.matrix_parent_inverse = parent.matrix_world.inverted()
+        obj.matrix_parent_inverse = Matrix.Identity(4)
+    obj.location = (start_v + end_v) * 0.5
     bevel = obj.modifiers.new("Soft_Edges", "BEVEL")
     bevel.width = min(radius * 0.22, 0.025)
     bevel.segments = 2
     obj.modifiers.new("Weighted_Normals", "WEIGHTED_NORMAL")
     return obj
-
 
 def add_joint(name, location, radius, mat, parent):
     bpy.ops.mesh.primitive_uv_sphere_add(
@@ -112,7 +112,7 @@ def add_joint(name, location, radius, mat, parent):
     obj.name = name
     obj.data.materials.append(mat)
     obj.parent = parent
-    obj.matrix_parent_inverse = parent.matrix_world.inverted()
+    obj.matrix_parent_inverse = Matrix.Identity(4)
     return obj
 
 
@@ -144,7 +144,7 @@ def build_stickman(spec):
     head.name = "Stickman_Head"
     head.data.materials.append(accent_mat)
     head.parent = root
-    head.matrix_parent_inverse = root.matrix_world.inverted()
+    head.matrix_parent_inverse = Matrix.Identity(4)
     head.location = (0, 0, torso_len + head_r + 0.07)
 
     pivot_defs = {
