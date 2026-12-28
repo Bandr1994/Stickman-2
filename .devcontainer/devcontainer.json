@@ -1,0 +1,8 @@
+{
+  "name": "Stickman-2 Blender CLI",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends blender ffmpeg && bash scripts/check_blender.sh",
+  "remoteEnv": {
+    "STICKMAN_BLENDER_ENGINE": "blender-cli"
+  }
+}
