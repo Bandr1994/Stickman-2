@@ -1,0 +1,88 @@
+name: Blender CLI Smoke Test
+
+on:
+  push:
+    branches:
+      - feature/blender-cli-engine
+    paths:
+      - ".github/workflows/blender-smoke-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blender-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated Blender branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/blender-cli-engine
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender ffmpeg
+          blender --version
+          ffmpeg -version | head -n 1
+
+      - name: Render a real 3D test image in headless mode
+        run: |
+          mkdir -p reports
+          cat > /tmp/blender_smoke_test.py <<'PY'
+          import bpy
+          import math
+          import os
+          from mathutils import Vector
+
+          scene = bpy.context.scene
+          scene.render.engine = "BLENDER_EEVEE_NEXT"
+          scene.render.resolution_x = 256
+          scene.render.resolution_y = 256
+          scene.render.resolution_percentage = 100
+          scene.render.image_settings.file_format = "PNG"
+          scene.render.filepath = os.path.abspath("reports/blender-smoke-test.png")
+
+          bpy.ops.object.select_all(action="SELECT")
+          bpy.ops.object.delete(use_global=False)
+
+          bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, 0))
+          cube = bpy.context.object
+          cube.name = "Stickman2_Blender_Test_Cube"
+
+          bpy.ops.object.camera_add(location=(4, -6, 4))
+          camera = bpy.context.object
+          camera.rotation_euler = (Vector((0, 0, 0)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+          scene.camera = camera
+          camera.data.lens = 50
+
+          bpy.ops.object.light_add(type="AREA", location=(1, -4, 5))
+          light = bpy.context.object
+          light.data.energy = 900
+          light.data.shape = "DISK"
+          light.data.size = 5
+          light.rotation_euler = (Vector((0, 0, 0)) - light.location).to_track_quat("-Z", "Y").to_euler()
+
+          scene.world.color = (0.08, 0.08, 0.08)
+          bpy.ops.render.render(write_still=True)
+          print("STICKMAN2_BLENDER_RENDER_OK", bpy.app.version_string)
+          PY
+          set -o pipefail
+          blender --background --factory-startup --python /tmp/blender_smoke_test.py 2>&1 | tee reports/blender-test.log
+          test -s reports/blender-smoke-test.png
+          ffmpeg -version | head -n 1 >> reports/blender-test.log
+          echo "0" > reports/blender-test.status
+
+      - name: Upload Blender test image and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman2-blender-cli-smoke-test
+          path: |
+            reports/blender-smoke-test.png
+            reports/blender-test.log
+            reports/blender-test.status
+          if-no-files-found: warn
+          retention-days: 14
