@@ -6,6 +6,7 @@ on:
       - feature/blender-cli-engine
     paths:
       - ".github/workflows/blender-smoke-test.yml"
+      - "AI FILM STUDIO/engine3d/**"
   workflow_dispatch:
 
 permissions:
@@ -93,6 +94,25 @@ jobs:
           ffmpeg -version | head -n 1 >> reports/blender-test.log
           echo "0" > reports/blender-test.status
 
+
+      - name: Render Stickman-2 character with Blender CLI engine
+        run: |
+          mkdir -p reports/blender-engine-render
+          python3 - <<'PY'
+          import json
+          with open("AI FILM STUDIO/engine3d/blender_scene_spec.example.json", encoding="utf-8") as source:
+              spec = json.load(source)
+          spec["output_dir"] = "reports/blender-engine-render"
+          spec["resolution"] = [256, 456]
+          spec["frame_start"] = 1
+          spec["frame_end"] = 1
+          with open("/tmp/stickman2-engine-test.json", "w", encoding="utf-8") as target:
+              json.dump(spec, target)
+          PY
+          set -o pipefail
+          /opt/blender/blender-4.0.2-linux-x64/blender --background --factory-startup --python "AI FILM STUDIO/engine3d/blender_cli_engine.py" -- --spec /tmp/stickman2-engine-test.json 2>&1 | tee reports/blender-engine-render.log
+          test -s reports/blender-engine-render/frame_0001.png
+
       - name: Upload Blender test image and log
         if: always()
         uses: actions/upload-artifact@v4
@@ -102,5 +122,7 @@ jobs:
             reports/blender-smoke-test.png
             reports/blender-test.log
             reports/blender-test.status
+            reports/blender-engine-render/**
+            reports/blender-engine-render.log
           if-no-files-found: warn
           retention-days: 14
