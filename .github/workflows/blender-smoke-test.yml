@@ -32,6 +32,17 @@ jobs:
           /opt/blender/blender-4.0.2-linux-x64/blender --background --factory-startup --python-expr "import bpy; print('VERIFIED_BLENDER_VERSION:', bpy.app.version_string)"
           ffmpeg -version | head -n 1
 
+      - name: Install EGL and OpenGL runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 \
+            libgl1 \
+            libxi6 \
+            libxkbcommon0 \
+            libxrender1 \
+            libsm6
+
       - name: Render a real 3D test image in headless mode
         run: |
           mkdir -p reports
