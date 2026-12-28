@@ -17,6 +17,8 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
+from output_profiles import apply_output_profile
+
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -40,7 +42,7 @@ def default_spec():
         "output_dir": "./render_out",
         "engine": "BLENDER_EEVEE",
         "samples": 16,
-        "resolution": [1080, 1920],
+        "output_profile": "youtube_shorts_1080p",
         "fps": 30,
         "frame_start": 1,
         "frame_end": 300,
@@ -245,15 +247,20 @@ def configure_render(spec):
     if engine not in {"BLENDER_EEVEE", "CYCLES"}:
         raise ValueError("engine must be BLENDER_EEVEE or CYCLES for Blender 4.0.2")
     scene.render.engine = engine
-    resolution = spec.get("resolution", [1080, 1920])
-    if len(resolution) != 2 or min(int(v) for v in resolution) < 16:
-        raise ValueError("resolution must contain two values >= 16")
-    scene.render.resolution_x = int(resolution[0])
-    scene.render.resolution_y = int(resolution[1])
-    scene.render.resolution_percentage = 100
-    scene.render.fps = int(spec.get("fps", 30))
-    if scene.render.fps < 1:
-        raise ValueError("fps must be >= 1")
+    output_profile = spec.get("output_profile")
+    if output_profile:
+        apply_output_profile(scene, output_profile, fps=int(spec.get("fps", 30)))
+    else:
+        # Backward-compatible custom resolution for existing scene specs.
+        resolution = spec.get("resolution", [1080, 1920])
+        if len(resolution) != 2 or min(int(v) for v in resolution) < 16:
+            raise ValueError("resolution must contain two values >= 16")
+        scene.render.resolution_x = int(resolution[0])
+        scene.render.resolution_y = int(resolution[1])
+        scene.render.resolution_percentage = 100
+        scene.render.fps = int(spec.get("fps", 30))
+        if scene.render.fps not in (24, 30, 60):
+            raise ValueError("fps must be one of 24, 30, or 60")
     scene.frame_start = int(spec.get("frame_start", 1))
     scene.frame_end = int(spec.get("frame_end", 300))
     if scene.frame_start < 1 or scene.frame_end < scene.frame_start:
