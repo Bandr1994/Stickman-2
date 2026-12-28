@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   blender-smoke-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
       - name: Checkout isolated Blender branch
@@ -21,11 +21,15 @@ jobs:
         with:
           ref: feature/blender-cli-engine
 
-      - name: Install Blender and FFmpeg
+      - name: Install pinned Blender 4.0.2 and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends blender ffmpeg
-          blender --version
+          sudo apt-get install -y --no-install-recommends ffmpeg curl xz-utils
+          curl -fL --retry 3 -o /tmp/blender-4.0.2-linux-x64.tar.xz https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz
+          sudo mkdir -p /opt/blender
+          sudo tar -xJf /tmp/blender-4.0.2-linux-x64.tar.xz -C /opt/blender
+          echo "/opt/blender/blender-4.0.2-linux-x64" >> "$GITHUB_PATH"
+          /opt/blender/blender-4.0.2-linux-x64/blender --background --factory-startup --python-expr "import bpy; print('VERIFIED_BLENDER_VERSION:', bpy.app.version_string)"
           ffmpeg -version | head -n 1
 
       - name: Render a real 3D test image in headless mode
@@ -38,7 +42,7 @@ jobs:
           from mathutils import Vector
 
           scene = bpy.context.scene
-          scene.render.engine = "BLENDER_EEVEE_NEXT"
+          scene.render.engine = "BLENDER_EEVEE"
           scene.render.resolution_x = 256
           scene.render.resolution_y = 256
           scene.render.resolution_percentage = 100
@@ -70,7 +74,7 @@ jobs:
           print("STICKMAN2_BLENDER_RENDER_OK", bpy.app.version_string)
           PY
           set -o pipefail
-          blender --background --factory-startup --python /tmp/blender_smoke_test.py 2>&1 | tee reports/blender-test.log
+          /opt/blender/blender-4.0.2-linux-x64/blender --background --factory-startup --python /tmp/blender_smoke_test.py 2>&1 | tee reports/blender-test.log
           test -s reports/blender-smoke-test.png
           ffmpeg -version | head -n 1 >> reports/blender-test.log
           echo "0" > reports/blender-test.status
