@@ -44,6 +44,7 @@ jobs:
             libxkbcommon0 \
             libxrender1 \
             libsm6
+          ldconfig -p | grep libEGL || true
 
       - name: Render a real 3D test image in headless mode
         run: |
