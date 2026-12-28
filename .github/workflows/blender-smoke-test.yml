@@ -38,6 +38,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libegl1 \
             libgl1 \
+            libglvnd0 \
+            libegl-mesa0 \
             libxi6 \
             libxkbcommon0 \
             libxrender1 \
