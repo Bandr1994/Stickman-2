@@ -22,6 +22,9 @@ jobs:
         with:
           ref: feature/blender-cli-engine
 
+      - name: Run output profile unit tests
+        run: python3 -m unittest discover -s tests/blender_engine -v
+
       - name: Install pinned Blender 4.0.2 and FFmpeg
         run: |
           sudo apt-get update
