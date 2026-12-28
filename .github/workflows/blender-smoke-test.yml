@@ -106,6 +106,7 @@ jobs:
           with open("AI FILM STUDIO/engine3d/blender_scene_spec.example.json", encoding="utf-8") as source:
               spec = json.load(source)
           spec["output_dir"] = "reports/blender-engine-render"
+          spec.pop("output_profile", None)
           spec["resolution"] = [256, 456]
           spec["frame_start"] = 1
           spec["frame_end"] = 1
