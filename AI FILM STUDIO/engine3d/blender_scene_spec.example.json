@@ -1,0 +1,80 @@
+{
+  "output_dir": "./render_out",
+  "engine": "BLENDER_EEVEE",
+  "samples": 16,
+  "output_profile": "youtube_shorts_1080p",
+  "fps": 30,
+  "frame_start": 1,
+  "frame_end": 300,
+  "camera": {
+    "location": [
+      4.5,
+      -9,
+      3.2
+    ],
+    "target": [
+      0,
+      0,
+      1.45
+    ],
+    "lens": 52
+  },
+  "lighting": {
+    "sun_energy": 2.2,
+    "ambient_strength": 0.35
+  },
+  "world": {
+    "color": [
+      0.025,
+      0.035,
+      0.055
+    ]
+  },
+  "stickman": {
+    "torso_length": 1.2,
+    "head_radius": 0.32,
+    "limb_radius": 0.075,
+    "limb_length": 0.82,
+    "keyframes": {
+      "1": {
+        "root": [
+          0,
+          0,
+          1.12
+        ],
+        "arm_l": [
+          0,
+          0,
+          0
+        ],
+        "arm_r": [
+          0,
+          0,
+          0
+        ],
+        "leg_l": [
+          0,
+          0,
+          0
+        ],
+        "leg_r": [
+          0,
+          0,
+          0
+        ]
+      },
+      "30": {
+        "arm_l": [
+          0,
+          0,
+          0.35
+        ],
+        "arm_r": [
+          0,
+          0,
+          -0.35
+        ]
+      }
+    }
+  }
+}
