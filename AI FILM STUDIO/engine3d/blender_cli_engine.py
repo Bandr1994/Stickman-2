@@ -278,11 +278,24 @@ def configure_render(spec):
     else:
         scene.eevee.taa_render_samples = int(spec.get("samples", 16))
 
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.image_settings.color_mode = "RGBA"
     output_dir = os.path.abspath(spec.get("output_dir", "./render_out"))
     os.makedirs(output_dir, exist_ok=True)
-    scene.render.filepath = os.path.join(output_dir, "frame_")
+    output_format = str(spec.get("output_format", "PNG")).upper()
+    if output_format == "PNG":
+        scene.render.image_settings.file_format = "PNG"
+        scene.render.image_settings.color_mode = "RGBA"
+        scene.render.filepath = os.path.join(output_dir, spec.get("output_prefix", "frame_"))
+    elif output_format in {"FFMPEG", "MP4"}:
+        scene.render.image_settings.file_format = "FFMPEG"
+        scene.render.ffmpeg.format = "MPEG4"
+        scene.render.ffmpeg.codec = "H264"
+        scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
+        scene.render.ffmpeg.ffmpeg_preset = "GOOD"
+        scene.render.filepath = os.path.join(
+            output_dir, spec.get("output_file", "stickman2_video.mp4")
+        )
+    else:
+        raise ValueError("output_format must be PNG or FFMPEG/MP4")
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.look = "Medium High Contrast"
