@@ -17,6 +17,11 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
+# Blender may execute --python scripts without adding the script directory to sys.path.
+ENGINE_DIR = os.path.dirname(os.path.abspath(__file__))
+if ENGINE_DIR not in sys.path:
+    sys.path.insert(0, ENGINE_DIR)
+
 from output_profiles import apply_output_profile
 
 
