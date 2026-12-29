@@ -1,0 +1,51 @@
+name: Render Treasure Digging Video
+
+on:
+  push:
+    branches:
+      - feature/blender-cli-engine
+    paths:
+      - ".github/workflows/render-treasure-dig-video.yml"
+      - "AI FILM STUDIO/engine3d/treasure_dig_scene.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-video:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout isolated Blender branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/blender-cli-engine
+
+      - name: Install Blender runtime and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg curl xz-utils libegl1 libgl1 libglvnd0 libegl-mesa0 libxi6 libxkbcommon0 libxrender1 libsm6
+          curl -fL --retry 3 -o /tmp/blender-4.0.2-linux-x64.tar.xz https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz
+          sudo mkdir -p /opt/blender
+          sudo tar -xJf /tmp/blender-4.0.2-linux-x64.tar.xz -C /opt/blender
+          /opt/blender/blender-4.0.2-linux-x64/blender --background --factory-startup --python-expr "import bpy; print('BLENDER_VERSION', bpy.app.version_string)"
+          ffmpeg -version | head -n 1
+
+      - name: Render 10-second treasure digging MP4
+        run: |
+          set -o pipefail
+          /opt/blender/blender-4.0.2-linux-x64/blender --background --factory-startup --python "AI FILM STUDIO/engine3d/treasure_dig_scene.py" 2>&1 | tee treasure-dig-render.log
+          test -s output/treasure_dig_10s.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/treasure_dig_10s.mp4 | tee treasure-dig-duration.txt
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: treasure-digging-blender-video-10s
+          path: |
+            output/treasure_dig_10s.mp4
+            treasure-dig-render.log
+            treasure-dig-duration.txt
+          if-no-files-found: error
+          retention-days: 14
