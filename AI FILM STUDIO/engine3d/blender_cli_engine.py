@@ -6,7 +6,7 @@ Run:
 
 The engine is intentionally isolated from the existing 2D/browser engine.
 It creates a rigged primitive Stickman character, camera, world, floor and
-lighting, then renders a PNG sequence.
+lighting, then renders either a compact MP4 directly or a PNG sequence for diagnostics.
 """
 import argparse
 import copy
@@ -29,6 +29,7 @@ def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(description="Stickman-2 Blender CLI Engine")
     parser.add_argument("--spec", default="", help="Path to scene_spec.json")
+    parser.add_argument("--fast", action="store_true", help="Use the fast, direct-to-MP4 production profile")
     return parser.parse_args(argv)
 
 
@@ -276,7 +277,13 @@ def configure_render(spec):
         scene.cycles.samples = int(spec.get("samples", 16))
         scene.cycles.use_denoising = True
     else:
-        scene.eevee.taa_render_samples = int(spec.get("samples", 16))
+        scene.eevee.taa_render_samples = int(spec.get("samples", 8))
+    # Keep memory and render cost bounded for cloud CPU instances.
+    scene.render.use_simplify = bool(spec.get("simplify", True))
+    if scene.render.use_simplify:
+        scene.render.simplify_subdivision = int(spec.get("simplify_subdivision", 1))
+        scene.render.simplify_child_particles = 0
+        scene.render.simplify_texture_limit = "2048"
 
     output_dir = os.path.abspath(spec.get("output_dir", "./render_out"))
     os.makedirs(output_dir, exist_ok=True)
@@ -290,7 +297,7 @@ def configure_render(spec):
         scene.render.ffmpeg.format = "MPEG4"
         scene.render.ffmpeg.codec = "H264"
         scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
-        scene.render.ffmpeg.ffmpeg_preset = "GOOD"
+        scene.render.ffmpeg.ffmpeg_preset = str(spec.get("ffmpeg_preset", "REALTIME"))
         scene.render.filepath = os.path.join(
             output_dir, spec.get("output_file", "stickman2_video.mp4")
         )
@@ -312,6 +319,17 @@ def main():
         if not isinstance(loaded, dict):
             raise ValueError("scene spec root must be a JSON object")
         spec = deep_merge(spec, loaded)
+    if args.fast:
+        # Fast mode is opt-in: existing diagnostic/PNG workflows remain unchanged.
+        spec = deep_merge(spec, {
+            "engine": "BLENDER_EEVEE",
+            "samples": 8,
+            "output_format": "MP4",
+            "output_file": "stickman2_fast.mp4",
+            "ffmpeg_preset": "REALTIME",
+            "simplify": True,
+            "simplify_subdivision": 1,
+        })
 
     reset_scene()
     setup_environment(spec)
